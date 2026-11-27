@@ -1,0 +1,25 @@
+steps:
+  - name: "node:22"
+    entrypoint: "npm"
+    args: ["ci"]
+  - name: "node:22"
+    entrypoint: "npm"
+    args: ["run", "typecheck"]
+  - name: "node:22"
+    entrypoint: "npm"
+    args: ["run", "test:run"]
+  - name: "node:22"
+    entrypoint: "npm"
+    args: ["run", "build"]
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "$_REGION-docker.pkg.dev/$PROJECT_ID/privacyshield/app:$SHORT_SHA",
+        ".",
+      ]
+images:
+  - "$_REGION-docker.pkg.dev/$PROJECT_ID/privacyshield/app:$SHORT_SHA"
+substitutions:
+  _REGION: asia-south1
