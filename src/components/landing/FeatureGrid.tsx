@@ -14,13 +14,13 @@ const FEATURES = [
   {
     title: "Intelligent Detection",
     description:
-      "Deterministic pattern & parser engine covering Email, Indian Mobile, IPv4, IPv6, PAN, Aadhaar, and Credit Cards with priority overlap resolution.",
+      "Deterministic pattern & parser engine covering 14 PII & secret categories with priority overlap resolution.",
     icon: ScanSearch,
   },
   {
-    title: "Luhn Validation",
+    title: "Luhn & Mod-36 Validation",
     description:
-      "13–19 digit card candidates undergo full Mod-10 Luhn checksum validation so ordinary numeric strings are never falsely redacted.",
+      "Payment cards and IMEIs undergo Mod-10 Luhn checks and GSTINs undergo Mod-36 checksum validation to prevent false positives.",
     icon: CreditCard,
   },
   {
@@ -65,16 +65,16 @@ export function FeatureGrid() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-16 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+    <section className="py-16 bg-white dark:bg-[#161714] border-y border-[#DDD7C8] dark:border-[#2B2E26]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#4A5D3F] dark:text-[#8FA97E]">
             Capabilities
           </p>
-          <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-[#141413] dark:text-[#F4F1EA]">
             Enterprise-Grade Sanitization Controls
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-2 text-sm text-[#5C5A52] dark:text-[#A3A093]">
             Built with strict offset integrity, RFC-compliant CSV handling, and zero-trust data
             isolation.
           </p>
@@ -88,15 +88,15 @@ export function FeatureGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.25, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-5 hover:border-blue-300 dark:hover:border-blue-800 transition-colors"
+              className="rounded-xl border border-[#DDD7C8] dark:border-[#2B2E26] bg-[#F5F2EB]/60 dark:bg-[#0E0F0D] p-5 hover:border-[#4A5D3F] dark:hover:border-[#7C966B] transition-colors"
             >
-              <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#101B32] text-sky-400">
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#141413] dark:bg-[#F4F1EA] text-[#8FA97E] dark:text-[#4A5D3F]">
                 <Icon className="h-4.5 w-4.5" aria-hidden="true" />
               </div>
-              <h3 className="mt-3.5 text-sm font-semibold text-slate-900 dark:text-white">
+              <h3 className="mt-3.5 text-sm font-semibold text-[#141413] dark:text-[#F4F1EA]">
                 {title}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#5C5A52] dark:text-[#A3A093]">
                 {description}
               </p>
             </motion.div>

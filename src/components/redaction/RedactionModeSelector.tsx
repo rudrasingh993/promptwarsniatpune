@@ -50,26 +50,26 @@ export function RedactionModeSelector({
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={`w-full text-left rounded-xl border p-3 transition-all cursor-pointer ${
               active
-                ? "border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 dark:border-blue-500 shadow-xs"
-                : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700"
+                ? "border-[#4A5D3F] bg-[#EEF2EA]/75 dark:bg-[#1D2319] dark:border-[#7C966B] shadow-xs"
+                : "border-[#DDD7C8] dark:border-[#2B2E26] bg-white dark:bg-[#161714] hover:border-[#B8B09E] dark:hover:border-[#3E4237]"
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-slate-900 dark:text-white">
+              <span className="text-sm font-semibold text-[#141413] dark:text-[#F4F1EA]">
                 {info.label}
               </span>
               <span
                 className={`flex h-5 w-5 items-center justify-center rounded-full border ${
                   active
-                    ? "border-blue-600 bg-blue-600 text-white"
-                    : "border-slate-300 dark:border-slate-600"
+                    ? "border-[#4A5D3F] bg-[#4A5D3F] text-white dark:border-[#7C966B] dark:bg-[#7C966B] dark:text-[#0E0F0D]"
+                    : "border-[#C4BDB0] dark:border-[#3E4237]"
                 }`}
               >
                 {active && <Check className="h-3 w-3" aria-hidden="true" />}
               </span>
             </div>
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{info.description}</p>
-            <p className="mt-1.5 font-mono text-[11px] text-blue-700 dark:text-blue-300">
+            <p className="mt-1 text-xs text-[#5C5A52] dark:text-[#A3A093]">{info.description}</p>
+            <p className="mt-1.5 font-mono text-[11px] text-[#35442C] dark:text-[#A7BE96]">
               Preview: {info.example}
             </p>
           </button>

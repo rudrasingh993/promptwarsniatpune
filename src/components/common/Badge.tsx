@@ -8,14 +8,14 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 const BADGE_CLASSES: Record<BadgeVariant, string> = {
   neutral:
-    "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
-  info: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
+    "bg-[#EFECE4] text-[#5C5A52] border-[#DDD7C8] dark:bg-[#1E201B] dark:text-[#A3A093] dark:border-[#2B2E26]",
+  info: "bg-[#EEF2EA] text-[#35442C] border-[#C9D3BF] dark:bg-[#1D2319] dark:text-[#A7BE96] dark:border-[#333D2C]",
   success:
-    "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
+    "bg-[#EEF2EA] text-[#35442C] border-[#B8C7AA] dark:bg-[#1D2319] dark:text-[#A7BE96] dark:border-[#333D2C]",
   warning:
-    "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
+    "bg-[#FBF5E8] text-[#78350F] border-[#E8D5B0] dark:bg-[#261D10] dark:text-[#FCD34D] dark:border-[#4A381C]",
   danger:
-    "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800",
+    "bg-[#FDF2F2] text-[#991B1B] border-[#F3C6C6] dark:bg-[#2A1414] dark:text-[#FCA5A5] dark:border-[#4A2020]",
 };
 
 export function Badge({

@@ -280,11 +280,13 @@ export function WorkspacePage() {
         </div>
 
         {/* Responsible Use Advisory Strip */}
-        <Card padding="sm" className="bg-amber-50/70 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900/60">
-          <div className="flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
-            <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+        <Card padding="sm" className="bg-[#EFECE4]/80 dark:bg-[#1E201B] border-[#DDD7C8] dark:border-[#2B2E26]">
+          <div className="flex items-start gap-2.5 text-xs text-[#5C5A52] dark:text-[#A3A093]">
+            <AlertTriangle className="h-4 w-4 text-[#4A5D3F] dark:text-[#8FA97E] shrink-0 mt-0.5" />
             <div className="flex flex-wrap gap-x-4 gap-y-1">
-              <strong className="font-semibold">Responsible-Use Advisories:</strong>
+              <strong className="font-semibold text-[#141413] dark:text-[#F4F1EA]">
+                Responsible-Use Advisories:
+              </strong>
               {USER_ADVISORIES.slice(0, 3).map((adv) => (
                 <span key={adv}>• {adv}</span>
               ))}

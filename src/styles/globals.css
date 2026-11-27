@@ -3,33 +3,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --ps-primary: #101b32;
-  --ps-secondary: #27364e;
-  --ps-accent: #2563eb;
-  --ps-success: #16a34a;
-  --ps-warning: #d97706;
-  --ps-danger: #dc2626;
-  --ps-bg: #f5f7fb;
+  --ps-primary: #141413;
+  --ps-secondary: #4a5d3f;
+  --ps-accent: #4a5d3f;
+  --ps-accent-hover: #3a4a31;
+  --ps-olive-soft: #eef2ea;
+  --ps-olive-border: #c9d3bf;
+  --ps-success: #3f6212;
+  --ps-warning: #92400e;
+  --ps-danger: #991b1b;
+  --ps-bg: #f5f2eb;
   --ps-surface: #ffffff;
-  --ps-surface-alt: #f8fafc;
-  --ps-border: #e2e8f0;
-  --ps-text: #0f172a;
-  --ps-muted: #64748b;
+  --ps-surface-alt: #efece4;
+  --ps-border: #ddd7c8;
+  --ps-text: #141413;
+  --ps-muted: #5c5a52;
 }
 
 .dark {
-  --ps-primary: #e2e8f0;
-  --ps-secondary: #94a3b8;
-  --ps-accent: #3b82f6;
-  --ps-success: #22c55e;
-  --ps-warning: #f59e0b;
+  --ps-primary: #f4f1ea;
+  --ps-secondary: #7c966b;
+  --ps-accent: #7c966b;
+  --ps-accent-hover: #8fa97e;
+  --ps-olive-soft: #1d2319;
+  --ps-olive-border: #333d2c;
+  --ps-success: #84cc16;
+  --ps-warning: #d97706;
   --ps-danger: #ef4444;
-  --ps-bg: #080f1d;
-  --ps-surface: #0f172a;
-  --ps-surface-alt: #162033;
-  --ps-border: #1e293b;
-  --ps-text: #f1f5f9;
-  --ps-muted: #94a3b8;
+  --ps-bg: #0e0f0d;
+  --ps-surface: #161714;
+  --ps-surface-alt: #1e201b;
+  --ps-border: #2b2e26;
+  --ps-text: #f4f1ea;
+  --ps-muted: #a3a093;
 }
 
 @layer base {
@@ -55,15 +61,15 @@
   }
 
   :focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #4a5d3f;
     outline-offset: 2px;
   }
 }
 
 /* Custom subtle scrollbars for document viewers */
 .ps-scroll::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 .ps-scroll::-webkit-scrollbar-track {
@@ -71,12 +77,12 @@
 }
 
 .ps-scroll::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.35);
+  background: rgba(92, 90, 82, 0.3);
   border-radius: 9999px;
 }
 
 .ps-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.55);
+  background: rgba(74, 93, 63, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {

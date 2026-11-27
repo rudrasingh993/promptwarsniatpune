@@ -1,18 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import {
-  Menu,
-  X,
-  Shield,
-  ArrowRight,
-  Home,
-  FileSearch,
-  BookOpen,
-  ShieldCheck,
-  History,
-  Terminal,
-  Settings,
-} from "lucide-react";
+import { Menu, X, Shield, ArrowRight } from "lucide-react";
 import { useTheme } from "../../hooks/useTheme";
 import type { FontScale } from "../../context/ThemeContext";
 import { PrivacyIndicator } from "./PrivacyIndicator";
@@ -20,13 +8,13 @@ import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Button } from "../common/Button";
 
 const NAV_LINKS = [
-  { to: "/", label: "Home", icon: Home },
-  { to: "/workspace", label: "Workspace", icon: FileSearch },
-  { to: "/how-it-works", label: "How It Works", icon: BookOpen },
-  { to: "/security", label: "Security & Privacy", icon: ShieldCheck },
-  { to: "/history", label: "Audit History", icon: History },
-  { to: "/prompt-log", label: "Prompt Log", icon: Terminal },
-  { to: "/settings", label: "Settings", icon: Settings },
+  { to: "/", label: "Home" },
+  { to: "/workspace", label: "Workspace" },
+  { to: "/how-it-works", label: "How It Works" },
+  { to: "/security", label: "Security" },
+  { to: "/history", label: "History" },
+  { to: "/prompt-log", label: "Prompt Log" },
+  { to: "/settings", label: "Settings" },
 ];
 
 export function Navbar() {
@@ -42,33 +30,25 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 shadow-xs">
-      {/* Tier 1: Official Portal Utility Strip (inspired by cybercrime.gov.in accessibility & trust bar) */}
-      <div className="bg-[#0B162C] text-slate-200 text-[11px] py-1.5 px-4 border-b border-slate-800">
+    <header className="sticky top-0 z-40">
+      {/* Slim Obsidian Accessibility & Trust Bar */}
+      <div className="bg-[#141413] text-[#E8E3D8] text-[11px] py-1.5 px-4 border-b border-[#2B2E26]">
         <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <span className="font-semibold tracking-wide text-sky-300">
-              PRIVACYSHIELD PORTAL
-            </span>
-            <span className="hidden md:inline text-slate-400">
-              | Client-Side PII Detection &amp; Data Sanitization Instrument
-            </span>
-          </div>
+          <span className="tracking-widest uppercase text-[10px] font-medium text-[#A3A093]">
+            PrivacyShield • Client-Side Data Sanitization
+          </span>
 
           <div className="flex items-center gap-3">
             <a
               href="#main-content"
-              className="hidden sm:inline text-slate-300 hover:text-white underline-offset-2 hover:underline"
+              className="hidden sm:inline text-[#D5CFC0] hover:text-white underline-offset-2 hover:underline"
             >
               Skip to Main Content
             </a>
-            <span className="hidden sm:inline text-slate-600" aria-hidden="true">
-              |
-            </span>
             <div
               role="group"
               aria-label="Text size accessibility controls"
-              className="inline-flex items-center gap-0.5 rounded border border-slate-700 bg-slate-900/80 px-1 py-0.5"
+              className="inline-flex items-center gap-0.5 rounded border border-[#2B2E26] bg-[#1E201B] px-1 py-0.5"
             >
               {fontButtons.map((btn) => {
                 const active = fontScale === btn.scale;
@@ -79,10 +59,10 @@ export function Navbar() {
                     onClick={() => setFontScale(btn.scale)}
                     aria-label={btn.aria}
                     aria-pressed={active}
-                    className={`rounded px-1.5 py-0.5 text-[10px] font-bold transition-colors cursor-pointer ${
+                    className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${
                       active
-                        ? "bg-blue-600 text-white"
-                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                        ? "bg-[#4A5D3F] text-white"
+                        : "text-[#A3A093] hover:text-white"
                     }`}
                   >
                     {btn.label}
@@ -90,42 +70,57 @@ export function Navbar() {
                 );
               })}
             </div>
-            <span className="hidden lg:inline text-emerald-400 font-semibold">
-              • 100% Local Processing
-            </span>
           </div>
         </div>
       </div>
 
-      {/* Tier 2: Brand Identity & Primary Controls */}
-      <div className="border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-sm">
+      {/* Minimalist Main Navigation Bar */}
+      <div className="border-b border-[#DDD7C8] dark:border-[#2B2E26] bg-white/95 dark:bg-[#161714]/95 backdrop-blur-md">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between gap-3">
+          <div className="flex h-16 items-center justify-between gap-4">
             <Link
               to="/"
-              className="flex items-center gap-3 focus-visible:outline-2 rounded-lg shrink-0"
+              className="flex items-center gap-2.5 focus-visible:outline-2 rounded-lg shrink-0"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#101B32] border-2 border-blue-500/50 text-sky-400 shadow-sm">
-                <Shield className="h-5 w-5" aria-hidden="true" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#141413] dark:bg-[#F4F1EA] text-[#F5F2EB] dark:text-[#141413]">
+                <Shield className="h-4.5 w-4.5" aria-hidden="true" />
               </div>
-              <div className="leading-tight">
-                <span className="block text-lg font-extrabold tracking-tight text-[#101B32] dark:text-white">
-                  PrivacyShield
-                </span>
-                <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                  Your Data. Your Privacy. Your Control.
-                </span>
-              </div>
+              <span className="text-base font-bold tracking-tight text-[#141413] dark:text-[#F4F1EA]">
+                PrivacyShield
+              </span>
             </Link>
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+              {NAV_LINKS.map(({ to, label }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={to === "/"}
+                  className={({ isActive }) =>
+                    `px-3 py-2 text-xs font-medium tracking-wide transition-colors border-b-2 ${
+                      isActive
+                        ? "border-[#4A5D3F] text-[#141413] dark:border-[#7C966B] dark:text-[#F4F1EA] font-semibold"
+                        : "border-transparent text-[#5C5A52] hover:text-[#141413] dark:text-[#A3A093] dark:hover:text-[#F4F1EA]"
+                    }`
+                  }
+                >
+                  {label}
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-2 sm:gap-2.5">
               <PrivacyIndicator compact />
               <div className="hidden sm:block">
                 <ThemeSwitcher />
               </div>
               {!isWorkspace && (
                 <Link to="/workspace" className="hidden md:inline-flex">
-                  <Button size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+                  >
                     Launch Workspace
                   </Button>
                 </Link>
@@ -135,7 +130,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-expanded={mobileOpen}
                 aria-label="Toggle navigation menu"
-                className="lg:hidden inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="lg:hidden inline-flex items-center justify-center rounded-lg border border-[#DDD7C8] dark:border-[#2B2E26] p-2 text-[#141413] dark:text-[#F4F1EA] hover:bg-[#EFECE4] dark:hover:bg-[#1E201B]"
               >
                 {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -144,58 +139,32 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Tier 3: Structured Horizontal Portal Navigation Bar (Desktop) */}
-      <div className="hidden lg:block bg-[#101B32] dark:bg-slate-900 border-b border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Primary navigation" className="flex items-center gap-1">
-            {NAV_LINKS.map(({ to, label, icon: Icon }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={to === "/"}
-                className={({ isActive }) =>
-                  `inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold tracking-wide border-b-2 transition-colors ${
-                    isActive
-                      ? "border-sky-400 bg-[#18294A] text-white"
-                      : "border-transparent text-slate-300 hover:bg-[#162542] hover:text-white"
-                  }`
-                }
-              >
-                <Icon className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-                <span>{label}</span>
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-      </div>
-
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 shadow-lg">
+        <div className="lg:hidden border-b border-[#DDD7C8] dark:border-[#2B2E26] bg-white dark:bg-[#161714] px-4 py-3 space-y-2 shadow-lg">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map(({ to, label, icon: Icon }) => (
+            {NAV_LINKS.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={to === "/"}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium ${
+                  `rounded-lg px-3 py-2 text-sm font-medium ${
                     isActive
-                      ? "bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300"
-                      : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                      ? "bg-[#EEF2EA] text-[#35442C] dark:bg-[#1D2319] dark:text-[#A7BE96]"
+                      : "text-[#5C5A52] hover:bg-[#EFECE4] dark:text-[#A3A093] dark:hover:bg-[#1E201B]"
                   }`
                 }
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-                <span>{label}</span>
+                {label}
               </NavLink>
             ))}
           </nav>
-          <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between pt-2 border-t border-[#DDD7C8] dark:border-[#2B2E26]">
             <ThemeSwitcher />
             <Link to="/workspace" onClick={() => setMobileOpen(false)}>
-              <Button size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
+              <Button variant="secondary" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
                 Launch Workspace
               </Button>
             </Link>

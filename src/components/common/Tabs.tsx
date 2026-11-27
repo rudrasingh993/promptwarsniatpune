@@ -46,7 +46,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 p-1"
+      className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#DDD7C8] dark:border-[#2B2E26] bg-[#EFECE4] dark:bg-[#1E201B] p-1"
     >
       {items.map((item, idx) => {
         const isActive = item.id === activeId;
@@ -64,8 +64,8 @@ export function Tabs<T extends string>({
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
               isActive
-                ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm"
-                : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                ? "bg-white dark:bg-[#161714] text-[#141413] dark:text-[#F4F1EA] shadow-xs"
+                : "text-[#5C5A52] dark:text-[#A3A093] hover:text-[#141413] dark:hover:text-[#F4F1EA]"
             }`}
           >
             {item.icon}
@@ -74,8 +74,8 @@ export function Tabs<T extends string>({
               <span
                 className={`ml-0.5 rounded-full px-1.5 py-0.2 text-[11px] font-semibold ${
                   isActive
-                    ? "bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300"
-                    : "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                    ? "bg-[#EEF2EA] text-[#35442C] dark:bg-[#1D2319] dark:text-[#A7BE96]"
+                    : "bg-[#E2DDD0] text-[#5C5A52] dark:bg-[#2B2E26] dark:text-[#A3A093]"
                 }`}
               >
                 {item.badge}

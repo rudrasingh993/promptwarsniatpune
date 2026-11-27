@@ -4,19 +4,19 @@ import { Button } from "../common/Button";
 
 export function CallToAction() {
   return (
-    <section className="py-14 bg-[#101B32] text-white">
+    <section className="py-14 bg-[#141413] text-[#F4F1EA]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 mb-2">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#8FA97E] mb-2">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>Ready in Your Browser</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
             Sanitize Sensitive Documents Without Uploading Them.
           </h2>
-          <p className="mt-2 text-sm text-slate-300 max-w-xl">
-            Load the synthetic demo fixture or paste your own text/CSV to inspect live detection,
-            Luhn checks, and side-by-side redaction.
+          <p className="mt-2 text-sm text-[#A3A093] max-w-xl">
+            Load any synthetic domain preset or paste your own text/CSV to inspect live detection,
+            checksum checks, and side-by-side redaction.
           </p>
         </div>
 
@@ -30,7 +30,7 @@ export function CallToAction() {
             <Button
               variant="outline"
               size="lg"
-              className="!bg-slate-800 !text-white !border-slate-700 hover:!bg-slate-700"
+              className="!bg-[#1E201B] !text-[#F4F1EA] !border-[#2B2E26] hover:!bg-[#2B2E26]"
             >
               Read Documentation
             </Button>

@@ -24,12 +24,12 @@ export function Switch({
       <div className="min-w-0 flex-1">
         <label
           htmlFor={id}
-          className="text-sm font-medium text-slate-900 dark:text-slate-100 cursor-pointer"
+          className="text-sm font-medium text-[#141413] dark:text-[#F4F1EA] cursor-pointer"
         >
           {label}
         </label>
         {description && (
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{description}</p>
+          <p className="text-xs text-[#5C5A52] dark:text-[#A3A093] mt-0.5">{description}</p>
         )}
       </div>
       <button
@@ -40,8 +40,8 @@ export function Switch({
         aria-label={label}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50 ${
-          checked ? "bg-[#2563EB]" : "bg-slate-300 dark:bg-slate-700"
+        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A5D3F] disabled:opacity-50 ${
+          checked ? "bg-[#4A5D3F] dark:bg-[#7C966B]" : "bg-[#D4CEC0] dark:bg-[#2B2E26]"
         }`}
       >
         <motion.span

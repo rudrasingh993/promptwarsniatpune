@@ -24,19 +24,19 @@ export function WorkspaceHeader() {
   };
 
   return (
-    <div className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div className="border-b border-[#DDD7C8] dark:border-[#2B2E26] bg-white dark:bg-[#161714]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#141413] dark:text-[#F4F1EA]">
               Sanitization Workspace
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1 rounded-md bg-[#EEF2EA] dark:bg-[#1D2319] border border-[#C9D3BF] dark:border-[#333D2C] px-2 py-0.5 text-[11px] font-semibold text-[#35442C] dark:text-[#A7BE96]">
               <ShieldCheck className="h-3 w-3" aria-hidden="true" />
               In-Browser Session
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-[#5C5A52] dark:text-[#A3A093] mt-0.5">
             Session ID: <span className="font-mono">{sessionId.slice(0, 8)}</span> • All parsing,
             detection, and exports execute locally.
           </p>

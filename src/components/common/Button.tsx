@@ -16,23 +16,23 @@ interface ButtonProps extends Omit<HTMLMotionProps<"button">, "children"> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm border border-transparent",
+    "bg-[#4A5D3F] hover:bg-[#3A4A31] text-white shadow-xs border border-transparent dark:bg-[#5E7450] dark:hover:bg-[#4A5D3F]",
   secondary:
-    "bg-[#101B32] hover:bg-[#1E293B] text-white dark:bg-slate-800 dark:hover:bg-slate-700 border border-transparent shadow-sm",
+    "bg-[#141413] hover:bg-[#272724] text-[#F5F2EB] dark:bg-[#F4F1EA] dark:hover:bg-[#E5E0D5] dark:text-[#141413] border border-transparent shadow-xs",
   outline:
-    "bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-100 dark:border-slate-700",
+    "bg-white hover:bg-[#EFECE4] text-[#141413] border border-[#DDD7C8] dark:bg-[#161714] dark:hover:bg-[#1E201B] dark:text-[#F4F1EA] dark:border-[#2B2E26]",
   ghost:
-    "bg-transparent hover:bg-slate-100 text-slate-700 dark:hover:bg-slate-800 dark:text-slate-300 border border-transparent",
+    "bg-transparent hover:bg-[#EFECE4] text-[#5C5A52] hover:text-[#141413] dark:hover:bg-[#1E201B] dark:text-[#A3A093] dark:hover:text-[#F4F1EA] border border-transparent",
   danger:
-    "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-sm border border-transparent",
+    "bg-[#991B1B] hover:bg-[#7F1D1D] text-white shadow-xs border border-transparent",
   success:
-    "bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm border border-transparent",
+    "bg-[#3F6212] hover:bg-[#365314] text-white shadow-xs border border-transparent",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: "h-8 px-3 text-xs gap-1.5 rounded-lg",
   md: "h-10 px-4 text-sm gap-2 rounded-lg",
-  lg: "h-12 px-6 text-base gap-2.5 rounded-xl",
+  lg: "h-11 px-6 text-sm gap-2.5 rounded-xl",
 };
 
 export function Button({
@@ -55,13 +55,13 @@ export function Button({
       type={type}
       disabled={isDisabled}
       whileTap={
-        isDisabled || prefersReducedMotion ? undefined : { scale: 0.97, y: 0.5 }
+        isDisabled || prefersReducedMotion ? undefined : { scale: 0.98, y: 0.5 }
       }
       whileHover={
         isDisabled || prefersReducedMotion ? undefined : { y: -1 }
       }
       transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
-      className={`inline-flex items-center justify-center font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-medium tracking-tight transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A5D3F] disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {isLoading ? (

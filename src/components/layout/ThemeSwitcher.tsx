@@ -15,7 +15,7 @@ export function ThemeSwitcher() {
     <div
       role="group"
       aria-label="Theme switcher"
-      className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5"
+      className="inline-flex items-center rounded-lg border border-[#DDD7C8] dark:border-[#2B2E26] bg-[#EFECE4] dark:bg-[#1E201B] p-0.5"
     >
       {options.map(({ value, label, icon: Icon }) => {
         const active = theme === value;
@@ -29,8 +29,8 @@ export function ThemeSwitcher() {
             title={`${label} theme`}
             className={`inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               active
-                ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                ? "bg-white dark:bg-[#161714] text-[#141413] dark:text-[#F4F1EA] shadow-xs"
+                : "text-[#5C5A52] dark:text-[#A3A093] hover:text-[#141413] dark:hover:text-[#F4F1EA]"
             }`}
           >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />

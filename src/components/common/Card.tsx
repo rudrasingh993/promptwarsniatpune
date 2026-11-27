@@ -21,9 +21,9 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-[0_1px_2px_rgba(16,27,50,0.05)] ${
+      className={`rounded-xl border border-[#DDD7C8] dark:border-[#2B2E26] bg-white dark:bg-[#161714] shadow-[0_1px_2px_rgba(20,20,19,0.04)] ${
         interactive
-          ? "transition-all duration-200 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md"
+          ? "transition-all duration-200 hover:border-[#4A5D3F] dark:hover:border-[#7C966B] hover:shadow-md"
           : ""
       } ${PADDING_CLASSES[padding]} ${className}`}
       {...props}
