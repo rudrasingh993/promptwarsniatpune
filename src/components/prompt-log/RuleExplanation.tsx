@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Sparkles, BookOpen, ShieldCheck, AlertTriangle } from "lucide-react";
 import type { EntityType, RedactionMode } from "../../engine/types/entities";
 import type { GeminiExplanation, GeminiLocale } from "../../schemas/gemini.schema";
 import { ALL_ENTITY_TYPES, ENTITY_METADATA, REDACTION_MODE_INFO } from "../../utils/constants";
-import { fetchRuleExplanation } from "../../services/geminiService";
+import { checkGeminiAvailability, fetchRuleExplanation } from "../../services/geminiService";
 import { getLocalFallbackExplanation } from "../../data/ruleExplanations";
 import { useWorkspace } from "../../context/workspaceStore";
 import { Button } from "../common/Button";
@@ -25,6 +25,10 @@ export function RuleExplanation({ initialEntityType = "CREDIT_CARD" }: RuleExpla
   const [explanation, setExplanation] = useState<GeminiExplanation>(() =>
     getLocalFallbackExplanation(initialEntityType, settings.mode, "en")
   );
+
+  useEffect(() => {
+    void checkGeminiAvailability();
+  }, []);
 
   const handleExplain = async () => {
     setLoading(true);

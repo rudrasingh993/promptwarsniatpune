@@ -16,6 +16,12 @@ export interface RuleExplanationOutcome {
   templateId: string;
 }
 
+let cachedGeminiConfigured: boolean | null = null;
+
+export function resetGeminiAvailabilityCache(): void {
+  cachedGeminiConfigured = null;
+}
+
 export async function fetchRuleExplanation(
   request: GeminiRequest,
   retainLog: boolean = true
@@ -23,6 +29,36 @@ export async function fetchRuleExplanation(
   // Enforce strict metadata-only schema before any network request
   const validatedRequest = GeminiRequestSchema.parse(request);
   const startTime = performance.now();
+
+  if (cachedGeminiConfigured === false) {
+    const durationMs = Math.round(performance.now() - startTime);
+    const fallback = getLocalFallbackExplanation(
+      validatedRequest.entityType,
+      validatedRequest.redactionMode,
+      validatedRequest.locale
+    );
+
+    if (retainLog) {
+      await addPromptLogEntry({
+        source: "LOCAL_FALLBACK",
+        templateId: PROMPT_TEMPLATE_EXPLAIN_RULE.templateId,
+        templateVersion: PROMPT_TEMPLATE_EXPLAIN_RULE.templateVersion,
+        task: validatedRequest.task,
+        model: "local-bundled-library",
+        status: "FALLBACK",
+        durationMs,
+        responseSummary: `Local fallback explanation served for ${validatedRequest.entityType} (${validatedRequest.redactionMode}, ${validatedRequest.locale}).`,
+      });
+    }
+
+    return {
+      explanation: fallback,
+      source: "LOCAL_FALLBACK",
+      model: "local-bundled-library",
+      durationMs,
+      templateId: PROMPT_TEMPLATE_EXPLAIN_RULE.templateId,
+    };
+  }
 
   try {
     const controller = new AbortController();
@@ -41,12 +77,16 @@ export async function fetchRuleExplanation(
     const durationMs = Math.round(performance.now() - startTime);
 
     if (!response.ok) {
+      if (response.status === 503) {
+        cachedGeminiConfigured = false;
+      }
       throw new Error(`HTTP_${response.status}`);
     }
 
     const payload = await response.json();
     const parsedData = GeminiResponseSchema.parse(payload.data ?? payload);
     const modelName = typeof payload.model === "string" ? payload.model : "gemini-configured";
+    cachedGeminiConfigured = true;
 
     if (retainLog) {
       await addPromptLogEntry({
@@ -106,14 +146,18 @@ export async function checkGeminiAvailability(): Promise<{
   try {
     const response = await fetch("/api/ai/explain-rule", { method: "GET" });
     if (!response.ok) {
+      cachedGeminiConfigured = false;
       return { available: false, model: null };
     }
     const data = await response.json();
+    const available = Boolean(data.configured);
+    cachedGeminiConfigured = available;
     return {
-      available: Boolean(data.configured),
+      available,
       model: typeof data.model === "string" ? data.model : null,
     };
   } catch {
+    cachedGeminiConfigured = false;
     return { available: false, model: null };
   }
 }
