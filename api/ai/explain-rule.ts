@@ -185,14 +185,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
   const model = getConfiguredGeminiModel();
 
-  try {
+  async function callGemini(targetModel: string) {
     const genAI = createGeminiClient();
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 7500);
+    const timeout = setTimeout(() => controller.abort(), 9500);
 
-    const response = await Promise.race([
+    return Promise.race([
       genAI.models.generateContent({
-        model,
+        model: targetModel,
         contents: buildTrustedPrompt(parsedRequest.data),
         config: {
           systemInstruction: SYSTEM_INSTRUCTION,
@@ -204,6 +204,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         controller.signal.addEventListener("abort", () => reject(new Error("TIMEOUT")));
       }),
     ]).finally(() => clearTimeout(timeout));
+  }
+
+  try {
+    let activeModel = model;
+    let response;
+    try {
+      response = await callGemini(activeModel);
+    } catch (primaryErr) {
+      const status = (primaryErr as { status?: number })?.status;
+      if (status === 404 && activeModel !== "gemini-2.5-flash") {
+        activeModel = "gemini-2.5-flash";
+        response = await callGemini(activeModel);
+      } else {
+        throw primaryErr;
+      }
+    }
 
     const rawText = response.text;
     if (!rawText) {
@@ -228,11 +244,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     res.status(200).json({
       success: true,
       templateId: "explain-rule-v1",
-      model,
+      model: activeModel,
       explanation: validatedResponse.data.explanation,
       data: validatedResponse.data,
     });
-  } catch {
+  } catch (err) {
+    const status = (err as { status?: number })?.status ?? "unknown";
+    const name = err instanceof Error ? err.name : "Error";
+    console.error(`[explain-rule] Gemini call failed (status=${status}, name=${name})`);
     // Do not expose internal provider errors or API key status details
     res.status(503).json({
       success: false,
