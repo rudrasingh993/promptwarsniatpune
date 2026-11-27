@@ -54,15 +54,24 @@ export function HeroSection() {
 
             <div className="mt-8 pt-6 border-t border-[#DDD7C8] dark:border-[#2B2E26] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-[#5C5A52] dark:text-[#A3A093]">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#4A5D3F] dark:text-[#7C966B]" aria-hidden="true" />
+                <CheckCircle2
+                  className="h-3.5 w-3.5 text-[#4A5D3F] dark:text-[#7C966B]"
+                  aria-hidden="true"
+                />
                 Zero Uploads Required
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#4A5D3F] dark:text-[#7C966B]" aria-hidden="true" />
+                <CheckCircle2
+                  className="h-3.5 w-3.5 text-[#4A5D3F] dark:text-[#7C966B]"
+                  aria-hidden="true"
+                />
                 Mod-10 Luhn &amp; Mod-36 Verified
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#4A5D3F] dark:text-[#7C966B]" aria-hidden="true" />
+                <CheckCircle2
+                  className="h-3.5 w-3.5 text-[#4A5D3F] dark:text-[#7C966B]"
+                  aria-hidden="true"
+                />
                 .txt, .csv &amp; Raw Text (&le; 10 MB)
               </span>
             </div>
@@ -126,9 +135,15 @@ export function HeroSection() {
                     </span>
                   </div>
                   <p className="text-[#141413] dark:text-[#F4F1EA] leading-relaxed">
-                    Email: <span className="font-semibold text-[#35442C] dark:text-[#A7BE96]">EMAIL_001</span>
+                    Email:{" "}
+                    <span className="font-semibold text-[#35442C] dark:text-[#A7BE96]">
+                      EMAIL_001
+                    </span>
                     <br />
-                    PAN: <span className="font-semibold text-[#35442C] dark:text-[#A7BE96]">AXXXX1234F</span>{" "}
+                    PAN:{" "}
+                    <span className="font-semibold text-[#35442C] dark:text-[#A7BE96]">
+                      AXXXX1234F
+                    </span>{" "}
                     • Card:{" "}
                     <span className="font-semibold text-[#35442C] dark:text-[#A7BE96]">
                       XXXX-XXXX-XXXX-1111

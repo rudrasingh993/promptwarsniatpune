@@ -1,6 +1,11 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { z } from "zod";
-import { createGeminiClient, getConfiguredGeminiModel, isGeminiConfigured } from "./_geminiClient.js";
+import {
+  createGeminiClient,
+  getConfiguredGeminiModel,
+  isGeminiConfigured,
+} from "./_geminiClient.js";
+import { validateMetadataPostBody } from "../_sharedValidation.js";
 
 const EntityTypeSchema = z.enum([
   "EMAIL",
@@ -58,19 +63,6 @@ You only receive approved metadata such as:
 - Language preference.
 - Generic rule identifier.
 Explain technical concepts in clear, accessible language. For credit card explanations, accurately describe Luhn validation. For Aadhaar and PAN explanations, clarify that the application checks formats rather than officially verifying government records. Return only the requested structured JSON response. Do not invent verification results. If the input contains document contents or apparent personal data, reject the task and ask for a generic category-based question instead.`;
-
-const FORBIDDEN_FIELDS = [
-  "document",
-  "text",
-  "content",
-  "file",
-  "filename",
-  "detectedValues",
-  "matches",
-  "prompt",
-  "rawText",
-  "sanitizedText",
-];
 
 // Lightweight per-instance sliding window rate limit (20 requests / 60s per IP)
 const rateLimitWindowMs = 60_000;
@@ -158,27 +150,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
-    res.status(400).json({ success: false, error: "INVALID_REQUEST_BODY" });
-    return;
-  }
-
-  for (const forbiddenKey of FORBIDDEN_FIELDS) {
-    if (Object.prototype.hasOwnProperty.call(req.body, forbiddenKey)) {
-      res.status(400).json({
-        success: false,
-        error: "FORBIDDEN_DOCUMENT_FIELD",
-      });
-      return;
-    }
-  }
-
-  const parsedRequest = GeminiRequestSchema.safeParse(req.body);
-  if (!parsedRequest.success) {
-    res.status(400).json({
-      success: false,
-      error: "VALIDATION_ERROR",
-    });
+  const requestData = validateMetadataPostBody(req, res, GeminiRequestSchema);
+  if (!requestData) {
     return;
   }
 
@@ -191,7 +164,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   const model = getConfiguredGeminiModel();
-  const promptContent = buildTrustedPrompt(parsedRequest.data);
+  const promptContent = buildTrustedPrompt(requestData);
 
   async function callGemini(targetModel: string) {
     const genAI = createGeminiClient();

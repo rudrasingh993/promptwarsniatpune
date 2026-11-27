@@ -11,7 +11,7 @@ import type { RedactionSettings } from "../schemas/redaction.schema";
 import type { ParsedCsvData } from "../types/application";
 import { detectPII } from "../engine/detection";
 import { applyOffsetReplacements, createEmptyPseudonymMap } from "../engine/redaction";
-import { createEmptyCategoryCounts } from "../utils/helpers";
+import { createCategoryRecord, createEmptyCategoryCounts } from "../utils/helpers";
 
 export class CsvProcessingError extends Error {
   constructor(message: string) {
@@ -78,10 +78,7 @@ export function parseCsvContent(rawCsv: string): ParsedCsvData {
   };
 }
 
-export function serializeCsvData(
-  csvData: ParsedCsvData,
-  protectFormulas: boolean = false
-): string {
+export function serializeCsvData(csvData: ParsedCsvData, protectFormulas: boolean = false): string {
   const allRows = [csvData.headers, ...csvData.rows];
   const preparedRows = protectFormulas
     ? allRows.map((row) => row.map((cell) => sanitizeCsvFormulaCell(cell)))
@@ -110,28 +107,11 @@ export function processCsvDocument(
 ): CsvSanitizationBundle {
   const startTime = performance.now();
 
-  let workingPseudonymMap = existingPseudonymMap
-    ? existingPseudonymMap
-    : createEmptyPseudonymMap();
+  let workingPseudonymMap = existingPseudonymMap ? existingPseudonymMap : createEmptyPseudonymMap();
 
   const allEntities: DetectedEntity[] = [];
   const countsByCategory = createEmptyCategoryCounts();
-  const uniqueSets: Record<EntityType, Set<string>> = {
-    EMAIL: new Set(),
-    PHONE: new Set(),
-    IPV4: new Set(),
-    IPV6: new Set(),
-    PAN: new Set(),
-    AADHAAR: new Set(),
-    CREDIT_CARD: new Set(),
-    GSTIN: new Set(),
-    PASSPORT: new Set(),
-    IFSC: new Set(),
-    UPI_ID: new Set(),
-    MAC_ADDRESS: new Set(),
-    IMEI: new Set(),
-    API_KEY: new Set(),
-  };
+  const uniqueSets = createCategoryRecord(() => new Set<string>());
 
   let rejectedCreditCardCandidates = 0;
   let totalReplacementCount = 0;

@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { Cloud, Sparkles, Database, Server, CheckCircle2, ShieldCheck } from "lucide-react";
-import {
-  fetchGoogleCloudStatus,
-  type GoogleCloudStatus,
-} from "../../services/googleCloudService";
+import { fetchGoogleCloudStatus, type GoogleCloudStatus } from "../../services/googleCloudService";
 import { Card } from "../common/Card";
 import { Badge } from "../common/Badge";
 

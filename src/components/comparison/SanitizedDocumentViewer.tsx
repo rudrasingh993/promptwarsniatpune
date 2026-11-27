@@ -60,9 +60,7 @@ export function SanitizedDocumentViewer({
   }
 
   if (cursor < sanitizedText.length) {
-    segments.push(
-      <span key={`unchanged-${cursor}-end`}>{sanitizedText.slice(cursor)}</span>
-    );
+    segments.push(<span key={`unchanged-${cursor}-end`}>{sanitizedText.slice(cursor)}</span>);
   }
 
   return (

@@ -7,10 +7,7 @@ export function getGoogleCloudRegion(): string {
 }
 
 export function getFirestoreCollectionName(): string {
-  return (
-    process.env.GOOGLE_CLOUD_FIRESTORE_COLLECTION?.trim() ||
-    "privacyshield_audit_metadata"
-  );
+  return process.env.GOOGLE_CLOUD_FIRESTORE_COLLECTION?.trim() || "privacyshield_audit_metadata";
 }
 
 export function isGoogleCloudFirestoreConfigured(): boolean {

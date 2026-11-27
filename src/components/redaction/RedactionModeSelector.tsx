@@ -10,10 +10,7 @@ interface RedactionModeSelectorProps {
 
 const MODES: RedactionMode[] = ["FULL", "PARTIAL", "PSEUDONYMIZATION"];
 
-export function RedactionModeSelector({
-  selectedMode,
-  onSelect,
-}: RedactionModeSelectorProps) {
+export function RedactionModeSelector({ selectedMode, onSelect }: RedactionModeSelectorProps) {
   const radioRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {

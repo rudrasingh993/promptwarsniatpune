@@ -79,15 +79,10 @@ export function maskIPv6Partial(value: string): string {
 
   const parts = value.split(":");
   if (parts.length < 2) return "xxxx::xxxx";
-  return parts
-    .map((part, idx) => (idx === parts.length - 1 ? part : "xxxx"))
-    .join(":");
+  return parts.map((part, idx) => (idx === parts.length - 1 ? part : "xxxx")).join(":");
 }
 
-export function applyPartialMask(
-  entity: DetectedEntity,
-  settings: RedactionSettings
-): string {
+export function applyPartialMask(entity: DetectedEntity, settings: RedactionSettings): string {
   switch (entity.type) {
     case "EMAIL":
       return maskEmailPartial(entity.value, settings.visibleEmailCharacters);

@@ -18,7 +18,8 @@ export function HowItWorksPage() {
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             PrivacyShield runs a deterministic TypeScript pipeline directly inside your browser
-            session. Your source documents never traverse an upload endpoint or cloud storage bucket.
+            session. Your source documents never traverse an upload endpoint or cloud storage
+            bucket.
           </p>
         </div>
 
@@ -78,11 +79,19 @@ export function HowItWorksPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                  <th className="py-2.5 pr-4">Code</th>
-                  <th className="py-2.5 pr-4">Entity Name</th>
-                  <th className="py-2.5 pr-4">Detection Mechanism</th>
-                  <th className="py-2.5">Validation</th>
+                <tr className="border-b border-[#DDD7C8] dark:border-[#2B2E26] text-[#5C5A52] dark:text-[#A3A093]">
+                  <th scope="col" className="py-2.5 pr-4">
+                    Code
+                  </th>
+                  <th scope="col" className="py-2.5 pr-4">
+                    Entity Name
+                  </th>
+                  <th scope="col" className="py-2.5 pr-4">
+                    Detection Mechanism
+                  </th>
+                  <th scope="col" className="py-2.5">
+                    Validation
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">

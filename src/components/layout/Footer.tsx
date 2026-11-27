@@ -106,8 +106,8 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-[#2B2E26] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-[#A3A093]">
           <p>
-            Educational &amp; technical sanitization instrument. Pattern matching does not constitute
-            official identity verification or automatic legal compliance.
+            Educational &amp; technical sanitization instrument. Pattern matching does not
+            constitute official identity verification or automatic legal compliance.
           </p>
           <p className="shrink-0">© {new Date().getFullYear()} PrivacyShield</p>
         </div>

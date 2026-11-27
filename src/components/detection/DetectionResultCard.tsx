@@ -10,11 +10,7 @@ interface DetectionResultCardProps {
   onExplainRule?: (type: EntityType) => void;
 }
 
-export function DetectionResultCard({
-  entity,
-  index,
-  onExplainRule,
-}: DetectionResultCardProps) {
+export function DetectionResultCard({ entity, index, onExplainRule }: DetectionResultCardProps) {
   const prefersReducedMotion = useReducedMotion();
   const meta = ENTITY_METADATA[entity.type];
 

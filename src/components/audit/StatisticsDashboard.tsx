@@ -7,10 +7,7 @@ interface StatisticsDashboardProps {
   replacementCount: number;
 }
 
-export function StatisticsDashboard({
-  stats,
-  replacementCount,
-}: StatisticsDashboardProps) {
+export function StatisticsDashboard({ stats, replacementCount }: StatisticsDashboardProps) {
   const total = stats?.totalOccurrences ?? 0;
   const unique = stats?.uniqueEntities ?? 0;
 

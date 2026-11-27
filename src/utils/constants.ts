@@ -327,12 +327,14 @@ export const REGULATORY_REFERENCES = [
   {
     title: "Digital Personal Data Protection Act, 2023 (India Code)",
     url: "https://www.indiacode.nic.in/indiacode/handle/123456789/22037",
-    description: "Official legislative text for India's Digital Personal Data Protection framework.",
+    description:
+      "Official legislative text for India's Digital Personal Data Protection framework.",
   },
   {
     title: "Ministry of Electronics & Information Technology (MeitY)",
     url: "https://www.meity.gov.in/",
-    description: "Official portal for national IT policy, data protection rules, and digital governance.",
+    description:
+      "Official portal for national IT policy, data protection rules, and digital governance.",
   },
   {
     title: "CERT-In (Indian Computer Emergency Response Team)",

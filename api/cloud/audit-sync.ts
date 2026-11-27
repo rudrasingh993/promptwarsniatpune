@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { z } from "zod";
+import { validateMetadataPostBody } from "../_sharedValidation.js";
 import {
   getFirestoreClient,
   getFirestoreCollectionName,
@@ -40,20 +41,9 @@ const CloudAuditSyncRequestSchema = z
   })
   .strict();
 
-const FORBIDDEN_FIELDS = [
-  "document",
-  "text",
-  "content",
-  "file",
-  "filename",
-  "detectedValues",
-  "matches",
-  "prompt",
-  "rawText",
-  "sanitizedText",
-  "pseudonymMap",
-];
-
+/**
+ * Serverless endpoint for optional Google Cloud Firestore metadata-only audit sync.
+ */
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method === "GET") {
     const firestoreConfigured = isGoogleCloudFirestoreConfigured();
@@ -77,27 +67,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
-    res.status(400).json({ success: false, error: "INVALID_REQUEST_BODY" });
-    return;
-  }
-
-  for (const forbiddenKey of FORBIDDEN_FIELDS) {
-    if (Object.prototype.hasOwnProperty.call(req.body, forbiddenKey)) {
-      res.status(400).json({
-        success: false,
-        error: "FORBIDDEN_DOCUMENT_FIELD",
-      });
-      return;
-    }
-  }
-
-  const parsed = CloudAuditSyncRequestSchema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({
-      success: false,
-      error: "VALIDATION_ERROR",
-    });
+  const payload = validateMetadataPostBody(req, res, CloudAuditSyncRequestSchema);
+  if (!payload) {
     return;
   }
 
@@ -112,10 +83,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   try {
     const db = getFirestoreClient();
     const collection = getFirestoreCollectionName();
-    const docRef = db.collection(collection).doc(parsed.data.auditId);
+    const docRef = db.collection(collection).doc(payload.auditId);
 
     await docRef.set({
-      ...parsed.data,
+      ...payload,
       syncedAt: Date.now(),
       region: getGoogleCloudRegion(),
     });
@@ -123,7 +94,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     res.status(200).json({
       success: true,
       synced: true,
-      auditId: parsed.data.auditId,
+      auditId: payload.auditId,
       service: "google-cloud-firestore",
     });
   } catch {

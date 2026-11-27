@@ -12,7 +12,11 @@ export const FileMetadataSchema = z
   .object({
     extension: z.enum([".txt", ".csv"]),
     mimeType: z.string().max(120),
-    sizeBytes: z.number().int().nonnegative().max(10 * 1024 * 1024),
+    sizeBytes: z
+      .number()
+      .int()
+      .nonnegative()
+      .max(10 * 1024 * 1024),
     sourceType: z.enum(["TXT", "CSV"]),
   })
   .strict();

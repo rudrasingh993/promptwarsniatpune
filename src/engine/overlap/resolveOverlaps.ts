@@ -1,5 +1,6 @@
 import type { CandidateMatch, DetectedEntity, EntityType } from "../types/entities";
 import { ENTITY_PRIORITY } from "../../utils/constants";
+import { createEmptyCategoryCounts } from "../../utils/helpers";
 
 const PRIORITY_RANK: Record<EntityType, number> = ENTITY_PRIORITY.reduce(
   (acc, type, idx) => {
@@ -9,12 +10,15 @@ const PRIORITY_RANK: Record<EntityType, number> = ENTITY_PRIORITY.reduce(
   {} as Record<EntityType, number>
 );
 
+/**
+ * Resolves overlapping candidate matches deterministically using category priority,
+ * earliest start offset, and longest span length as tiebreakers.
+ */
 export function resolveOverlaps(candidates: CandidateMatch[]): DetectedEntity[] {
   if (candidates.length === 0) {
     return [];
   }
 
-  // Sort by highest priority first (lowest rank), then earliest start, then longest match
   const prioritized = [...candidates].sort((a, b) => {
     const rankDiff = PRIORITY_RANK[a.type] - PRIORITY_RANK[b.type];
     if (rankDiff !== 0) return rankDiff;
@@ -23,40 +27,18 @@ export function resolveOverlaps(candidates: CandidateMatch[]): DetectedEntity[] 
   });
 
   const accepted: CandidateMatch[] = [];
-
   for (const candidate of prioritized) {
-    if (candidate.end <= candidate.start) {
-      continue;
-    }
-
+    if (candidate.end <= candidate.start) continue;
     const overlaps = accepted.some(
       (existing) => candidate.start < existing.end && candidate.end > existing.start
     );
-
     if (!overlaps) {
       accepted.push(candidate);
     }
   }
 
-  // Sort accepted non-overlapping entities by original document start offset ascending
   accepted.sort((a, b) => a.start - b.start);
-
-  const occurrenceCounters: Record<EntityType, number> = {
-    EMAIL: 0,
-    PHONE: 0,
-    IPV4: 0,
-    IPV6: 0,
-    PAN: 0,
-    AADHAAR: 0,
-    CREDIT_CARD: 0,
-    GSTIN: 0,
-    PASSPORT: 0,
-    IFSC: 0,
-    UPI_ID: 0,
-    MAC_ADDRESS: 0,
-    IMEI: 0,
-    API_KEY: 0,
-  };
+  const occurrenceCounters = createEmptyCategoryCounts();
 
   return accepted.map((match) => {
     occurrenceCounters[match.type] += 1;

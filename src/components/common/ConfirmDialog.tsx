@@ -13,6 +13,9 @@ interface ConfirmDialogProps {
   isDestructive?: boolean;
 }
 
+/**
+ * Accessible alert confirmation dialog guarding destructive user actions.
+ */
 export function ConfirmDialog({
   open,
   onCancel,
@@ -24,20 +27,29 @@ export function ConfirmDialog({
   isDestructive = true,
 }: ConfirmDialogProps) {
   return (
-    <Modal open={open} onClose={onCancel} title={title} maxWidthClass="max-w-md">
-      <div className="flex items-start gap-3">
+    <Modal
+      open={open}
+      onClose={onCancel}
+      title={title}
+      description={message}
+      role="alertdialog"
+      maxWidthClass="max-w-md"
+    >
+      <div className="flex items-center gap-3 rounded-xl border border-[#DDD7C8] dark:border-[#2B2E26] bg-[#F5F2EB] dark:bg-[#0E0F0D] p-3">
         <div
           className={`rounded-full p-2 shrink-0 ${
             isDestructive
-              ? "bg-red-100 text-red-600 dark:bg-red-950/60 dark:text-red-400"
-              : "bg-blue-100 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400"
+              ? "bg-[#FDF2F2] text-[#991B1B] dark:bg-[#2A1414] dark:text-[#FCA5A5]"
+              : "bg-[#EEF2EA] text-[#35442C] dark:bg-[#1D2319] dark:text-[#A7BE96]"
           }`}
         >
-          <AlertTriangle className="h-5 w-5" />
+          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
         </div>
-        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{message}</p>
+        <p className="text-xs text-[#5C5A52] dark:text-[#A3A093] leading-relaxed">
+          Please confirm you wish to proceed with this action.
+        </p>
       </div>
-      <div className="mt-6 flex justify-end gap-2.5">
+      <div className="mt-5 flex justify-end gap-2.5">
         <Button variant="outline" onClick={onCancel}>
           {cancelLabel}
         </Button>

@@ -9,10 +9,7 @@ interface StorageSettingsProps {
   onResetDefaults: () => void;
 }
 
-export function StorageSettings({
-  onClearAllLocalData,
-  onResetDefaults,
-}: StorageSettingsProps) {
+export function StorageSettings({ onClearAllLocalData, onResetDefaults }: StorageSettingsProps) {
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
 
   return (

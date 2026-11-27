@@ -114,7 +114,8 @@ export function RuleExplanation({ initialEntityType = "CREDIT_CARD" }: RuleExpla
 
       <div className="flex items-center justify-between gap-2">
         <code className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
-          Payload: {`{ task: "explain_rule", entityType: "${entityType}", redactionMode: "${redactionMode}", locale: "${locale}" }`}
+          Payload:{" "}
+          {`{ task: "explain_rule", entityType: "${entityType}", redactionMode: "${redactionMode}", locale: "${locale}" }`}
         </code>
         <Button
           size="sm"

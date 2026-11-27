@@ -23,8 +23,7 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
         "ईमेल पते डिजिटल सेवाओं और लॉग में उपयोगकर्ताओं की विशिष्ट पहचान करते हैं। PrivacyShield आपके ब्राउज़र के भीतर ही ईमेल प्रारूप की पहचान करता है।",
       detectionMethod:
         "लोकल-पार्ट, '@' और मान्य डोमेन संरचना का मिलान करने वाला पैटर्न, जो वाक्य के अंत के विराम चिह्नों को बाहर रखता है।",
-      limitations:
-        "प्रारूप पहचान यह सत्यापित नहीं करती कि ईमेल खाता सक्रिय है या किसी विशेष व्यक्ति का है।",
+      limitations: "प्रारूप पहचान यह सत्यापित नहीं करती कि ईमेल खाता सक्रिय है या किसी विशेष व्यक्ति का है।",
     },
   },
   PHONE: {
@@ -43,8 +42,7 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
         "भारतीय मोबाइल नंबर 6 से 9 के अंक से शुरू होने वाले 10 अंकों के नंबर होते हैं, जिनके आगे +91, 91 या 0 हो सकता है।",
       detectionMethod:
         "सीमा-जांच के साथ पैटर्न मिलान जो रिक्त स्थान या हाइफ़न को स्वीकार करता है और लंबी संख्याओं के बीच गलत मिलान को रोकता है।",
-      limitations:
-        "प्रारूप मिलान यह प्रमाणित नहीं करता कि नंबर सक्रिय है या किसी व्यक्ति को आवंटित है।",
+      limitations: "प्रारूप मिलान यह प्रमाणित नहीं करता कि नंबर सक्रिय है या किसी व्यक्ति को आवंटित है।",
     },
   },
   IPV4: {
@@ -81,10 +79,8 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
       title: "IPv6 पता पार्सिंग और सत्यापन",
       explanation:
         "IPv6 पते 128-बिट हेक्साडेसिमल प्रारूप और शून्य-संपीड़न (::) का उपयोग करते हैं, जैसे 2001:db8::1।",
-      detectionMethod:
-        "कैंडिडेट टोकन निकालकर ipaddr.js द्वारा सख्त IPv6 सिंटैक्स सत्यापन।",
-      limitations:
-        "यह केवल मान्य IPv6 सिंटैक्स की जांच करता है, नेटवर्क स्वामित्व या सक्रिय रूटिंग की नहीं।",
+      detectionMethod: "कैंडिडेट टोकन निकालकर ipaddr.js द्वारा सख्त IPv6 सिंटैक्स सत्यापन।",
+      limitations: "यह केवल मान्य IPv6 सिंटैक्स की जांच करता है, नेटवर्क स्वामित्व या सक्रिय रूटिंग की नहीं।",
     },
   },
   PAN: {
@@ -101,10 +97,8 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
       title: "भारतीय PAN प्रारूप पहचान",
       explanation:
         "पैन (PAN) 10 अक्षरों और अंकों का एक पहचान कोड है जिसमें पहले 5 अक्षर, फिर 4 अंक और अंत में 1 अक्षर होता है।",
-      detectionMethod:
-        "सीमा-जांच के साथ [A-Z]{5}[0-9]{4}[A-Z] पैटर्न मिलान।",
-      limitations:
-        "प्रारूप मिलान केवल संरचना की जांच करता है; यह आधिकारिक आयकर विभाग सत्यापन नहीं है।",
+      detectionMethod: "सीमा-जांच के साथ [A-Z]{5}[0-9]{4}[A-Z] पैटर्न मिलान।",
+      limitations: "प्रारूप मिलान केवल संरचना की जांच करता है; यह आधिकारिक आयकर विभाग सत्यापन नहीं है।",
     },
   },
   AADHAAR: {
@@ -121,10 +115,8 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
       title: "आधार-प्रारूप 12-अंकीय पहचान",
       explanation:
         "आधार-प्रारूप संख्याएं 12 अंकों की होती हैं, जिन्हें अक्सर 4-4 अंकों के समूह में स्पेस या हाइफ़न के साथ लिखा जाता है।",
-      detectionMethod:
-        "12-अंकीय पैटर्न मिलान और एक ही अंक की पुनरावृत्ति वाले गलत मिलान को अस्वीकार करना।",
-      limitations:
-        "यह केवल प्रारूप पहचान है, UIDAI द्वारा आधिकारिक सत्यापन नहीं है।",
+      detectionMethod: "12-अंकीय पैटर्न मिलान और एक ही अंक की पुनरावृत्ति वाले गलत मिलान को अस्वीकार करना।",
+      limitations: "यह केवल प्रारूप पहचान है, UIDAI द्वारा आधिकारिक सत्यापन नहीं है।",
     },
   },
   CREDIT_CARD: {
@@ -141,8 +133,7 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
       title: "लुहन (Luhn) सत्यापन के साथ क्रेडिट कार्ड पहचान",
       explanation:
         "पेमेंट कार्ड नंबर 13 से 19 अंकों के होते हैं और इनमें त्रुटि जांच के लिए लुहन चेकसम होता है। लुहन जांच में विफल संख्याओं को कार्ड नहीं माना जाता।",
-      detectionMethod:
-        "13–19 अंकों का निष्कर्षण और दाएं से बाएं मॉड-10 लुहन एल्गोरिदम द्वारा सत्यापन।",
+      detectionMethod: "13–19 अंकों का निष्कर्षण और दाएं से बाएं मॉड-10 लुहन एल्गोरिदम द्वारा सत्यापन।",
       limitations:
         "लुहन जांच केवल गणितीय चेकसम सत्यापित करती है, यह कार्ड के सक्रिय या वैध होने का प्रमाण नहीं है।",
     },
@@ -159,8 +150,7 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
     },
     hi: {
       title: "भारतीय GSTIN पहचान और Mod-36 चेकसम",
-      explanation:
-        "15-अक्षरों वाले GSTIN में राज्य कोड, PAN और Mod-36 चेक डिजिट शामिल होता है।",
+      explanation: "15-अक्षरों वाले GSTIN में राज्य कोड, PAN और Mod-36 चेक डिजिट शामिल होता है।",
       detectionMethod: "Mod-36 चेकसम सत्यापन और PAN से उच्च प्राथमिकता।",
       limitations: "यह केवल संरचनात्मक जांच है, आधिकारिक GST पोर्टल सत्यापन नहीं।",
     },
@@ -170,15 +160,13 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
       title: "Indian Passport Number Format Detection",
       explanation:
         "Indian passport numbers follow an 8-character alphanumeric structure beginning with an uppercase letter followed by seven digits.",
-      detectionMethod:
-        "Boundary-guarded pattern matching [A-PR-WY][1-9]\\d{5}[1-9].",
+      detectionMethod: "Boundary-guarded pattern matching [A-PR-WY][1-9]\\d{5}[1-9].",
       limitations:
         "Format matching does not verify passport issuance or validity; alphanumeric ticket codes with the same shape may match.",
     },
     hi: {
       title: "भारतीय पासपोर्ट नंबर पहचान",
-      explanation:
-        "भारतीय पासपोर्ट नंबर 1 अक्षर और 7 अंकों की 8-अक्षरीय संरचना का पालन करते हैं।",
+      explanation: "भारतीय पासपोर्ट नंबर 1 अक्षर और 7 अंकों की 8-अक्षरीय संरचना का पालन करते हैं।",
       detectionMethod: "सीमा-जांच के साथ पैटर्न मिलान।",
       limitations: "प्रारूप पहचान आधिकारिक पासपोर्ट सत्यापन नहीं करती है।",
     },
@@ -188,15 +176,12 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
       title: "Indian Bank IFSC Code Detection",
       explanation:
         "The 11-character Indian Financial System Code (IFSC) identifies bank branches in NEFT/RTGS/IMPS transfers, with '0' fixed at position 5.",
-      detectionMethod:
-        "Boundary-checked [A-Z]{4}0[A-Z0-9]{6} pattern matching.",
-      limitations:
-        "Identifies IFSC-shaped codes without querying the RBI branch directory.",
+      detectionMethod: "Boundary-checked [A-Z]{4}0[A-Z0-9]{6} pattern matching.",
+      limitations: "Identifies IFSC-shaped codes without querying the RBI branch directory.",
     },
     hi: {
       title: "बैंक IFSC कोड पहचान",
-      explanation:
-        "11-अक्षरों का IFSC कोड बैंक शाखा की पहचान करता है जिसमें 5वां अक्षर हमेशा '0' होता है।",
+      explanation: "11-अक्षरों का IFSC कोड बैंक शाखा की पहचान करता है जिसमें 5वां अक्षर हमेशा '0' होता है।",
       detectionMethod: "[A-Z]{4}0[A-Z0-9]{6} पैटर्न मिलान।",
       limitations: "यह RBI निर्देशिका से शाखा की सक्रियता सत्यापित नहीं करता।",
     },
@@ -213,8 +198,7 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
     },
     hi: {
       title: "UPI पेमेंट आईडी पहचान",
-      explanation:
-        "UPI हैंडल (जैसे user@okicici) त्वरित भुगतान की पहचान करते हैं।",
+      explanation: "UPI हैंडल (जैसे user@okicici) त्वरित भुगतान की पहचान करते हैं।",
       detectionMethod: "प्रमुख UPI हैंडल मिलान जिसे EMAIL से अधिक प्राथमिकता दी गई है।",
       limitations: "अज्ञात PSP डोमेन EMAIL के रूप में वर्गीकृत हो सकते हैं।",
     },
@@ -231,8 +215,7 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
     },
     hi: {
       title: "MAC हार्डवेयर पता पहचान",
-      explanation:
-        "MAC पते नेटवर्क इंटरफ़ेस हार्डवेयर की पहचान करते हैं।",
+      explanation: "MAC पते नेटवर्क इंटरफ़ेस हार्डवेयर की पहचान करते हैं।",
       detectionMethod: "6-ऑक्टेट हेक्साडेसिमल पैटर्न मिलान।",
       limitations: "यह केवल प्रारूप की जांच करता है।",
     },
@@ -249,8 +232,7 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
     },
     hi: {
       title: "लुहन सत्यापन के साथ IMEI पहचान",
-      explanation:
-        "15-अंकीय IMEI नंबर मोबाइल डिवाइस की पहचान करते हैं और लुहन चेकसम का उपयोग करते हैं।",
+      explanation: "15-अंकीय IMEI नंबर मोबाइल डिवाइस की पहचान करते हैं और लुहन चेकसम का उपयोग करते हैं।",
       detectionMethod: "संदर्भ-आधारित निष्कर्षण और लुहन सत्यापन।",
       limitations: "गलत मिलान से बचने के लिए पास में 'IMEI' लेबल आवश्यक है।",
     },
@@ -260,15 +242,13 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
       title: "API Key, Cloud Secret & JWT Token Detection",
       explanation:
         "Detects accidental exposure of AWS access keys (AKIA...), Google API keys (AIza...), GitHub PATs, secret tokens (sk-...), and JWTs (eyJ...).",
-      detectionMethod:
-        "High-entropy prefix and 3-part base64url JWT signature scanning.",
+      detectionMethod: "High-entropy prefix and 3-part base64url JWT signature scanning.",
       limitations:
         "Generic base64 strings without recognized prefixes or JWT headers are not flagged.",
     },
     hi: {
       title: "API कुंजी और टोकन पहचान",
-      explanation:
-        "क्लाउड API कुंजी, GitHub PAT और JWT टोकन के आकस्मिक रिसाव का पता लगाता है।",
+      explanation: "क्लाउड API कुंजी, GitHub PAT और JWT टोकन के आकस्मिक रिसाव का पता लगाता है।",
       detectionMethod: "ज्ञात प्रीफ़िक्स और JWT संरचना स्कैनिंग।",
       limitations: "बिना प्रीफ़िक्स वाली सामान्य स्ट्रिंग्स की पहचान नहीं होती।",
     },

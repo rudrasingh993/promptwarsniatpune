@@ -19,11 +19,7 @@ export const EntityTypeSchema = z.enum([
 
 export const ConfidenceLevelSchema = z.enum(["HIGH", "MEDIUM"]);
 
-export const ValidationStatusSchema = z.enum([
-  "VALID_FORMAT",
-  "INVALID",
-  "NOT_APPLICABLE",
-]);
+export const ValidationStatusSchema = z.enum(["VALID_FORMAT", "INVALID", "NOT_APPLICABLE"]);
 
 export const DetectedEntitySchema = z
   .object({

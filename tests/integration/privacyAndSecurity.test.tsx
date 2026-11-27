@@ -48,7 +48,7 @@ describe("Privacy Network, XSS Safety & API Boundary Integration", () => {
   it("renders XSS payloads safely as text without executing HTML", () => {
     renderWorkspace();
     const textarea = screen.getByLabelText(/Source Document Editor/i);
-    const xssPayload = '<script>window.__xss=true</script> Email: demo@example.test';
+    const xssPayload = "<script>window.__xss=true</script> Email: demo@example.test";
     fireEvent.change(textarea, { target: { value: xssPayload } });
 
     expect((window as unknown as { __xss?: boolean }).__xss).toBeUndefined();

@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, RotateCcw, Play } from "lucide-react";
 import type { RedactionSettings } from "../../schemas/redaction.schema";
 import { Button } from "../common/Button";
 import { Switch } from "../common/Switch";
+import { PartialMaskFields } from "./PartialMaskFields";
 
 interface MaskConfigurationProps {
   settings: RedactionSettings;
@@ -14,6 +15,9 @@ interface MaskConfigurationProps {
   hasDocument: boolean;
 }
 
+/**
+ * Expandable workspace configuration panel for Full, Partial, Pseudonymization, and CSV options.
+ */
 export function MaskConfiguration({
   settings,
   onUpdate,
@@ -32,14 +36,14 @@ export function MaskConfiguration({
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C5A52] dark:text-[#A3A093] hover:text-[#4A5D3F] dark:hover:text-[#A7BE96] cursor-pointer"
         >
           {expanded ? (
             <ChevronUp className="h-4 w-4" aria-hidden="true" />
           ) : (
             <ChevronDown className="h-4 w-4" aria-hidden="true" />
           )}
-          <span>Advanced Mask & CSV Options</span>
+          <span>Advanced Mask &amp; CSV Options</span>
         </button>
 
         <Button
@@ -53,12 +57,12 @@ export function MaskConfiguration({
       </div>
 
       {expanded && (
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-3.5">
+        <div className="rounded-xl border border-[#DDD7C8] dark:border-[#2B2E26] bg-[#F5F2EB]/70 dark:bg-[#0E0F0D] p-3.5 space-y-3.5">
           {settings.mode === "FULL" && (
             <div>
               <label
                 htmlFor="replacement-label-input"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                className="block text-xs font-medium text-[#141413] dark:text-[#F4F1EA] mb-1"
               >
                 Full Mask Replacement Label
               </label>
@@ -73,98 +77,13 @@ export function MaskConfiguration({
                     onUpdate({ replacementLabel: val });
                   }
                 }}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-900 dark:text-slate-100"
+                className="w-full rounded-lg border border-[#DDD7C8] dark:border-[#2B2E26] bg-white dark:bg-[#161714] px-3 py-1.5 font-mono text-xs text-[#141413] dark:text-[#F4F1EA]"
               />
             </div>
           )}
 
           {settings.mode === "PARTIAL" && (
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label
-                  htmlFor="vis-email"
-                  className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1"
-                >
-                  Visible Email Prefix (0–3)
-                </label>
-                <input
-                  id="vis-email"
-                  type="number"
-                  min={0}
-                  max={3}
-                  value={settings.visibleEmailCharacters}
-                  onChange={(e) =>
-                    onUpdate({
-                      visibleEmailCharacters: Math.min(3, Math.max(0, Number(e.target.value) || 0)),
-                    })
-                  }
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="vis-phone"
-                  className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1"
-                >
-                  Visible Phone Digits (0–4)
-                </label>
-                <input
-                  id="vis-phone"
-                  type="number"
-                  min={0}
-                  max={4}
-                  value={settings.visiblePhoneDigits}
-                  onChange={(e) =>
-                    onUpdate({
-                      visiblePhoneDigits: Math.min(4, Math.max(0, Number(e.target.value) || 0)),
-                    })
-                  }
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="vis-card"
-                  className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1"
-                >
-                  Visible Card Digits (0–4)
-                </label>
-                <input
-                  id="vis-card"
-                  type="number"
-                  min={0}
-                  max={4}
-                  value={settings.visibleCardDigits}
-                  onChange={(e) =>
-                    onUpdate({
-                      visibleCardDigits: Math.min(4, Math.max(0, Number(e.target.value) || 0)),
-                    })
-                  }
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="vis-aadhaar"
-                  className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1"
-                >
-                  Visible Aadhaar Digits (0–4)
-                </label>
-                <input
-                  id="vis-aadhaar"
-                  type="number"
-                  min={0}
-                  max={4}
-                  value={settings.visibleAadhaarDigits}
-                  onChange={(e) =>
-                    onUpdate({
-                      visibleAadhaarDigits: Math.min(4, Math.max(0, Number(e.target.value) || 0)),
-                    })
-                  }
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs"
-                />
-              </div>
-            </div>
+            <PartialMaskFields settings={settings} onUpdate={onUpdate} idPrefix="vis" />
           )}
 
           {settings.mode === "PSEUDONYMIZATION" && (
@@ -187,7 +106,7 @@ export function MaskConfiguration({
             </div>
           )}
 
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-2 border-t border-[#DDD7C8] dark:border-[#2B2E26]">
             <Switch
               id="scan-csv-headers-switch"
               checked={settings.scanCsvHeaders}

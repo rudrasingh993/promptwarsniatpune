@@ -1,5 +1,10 @@
 import { createContext, useContext } from "react";
-import type { DetectionResult, EntityType, RedactionMode, RedactionResult } from "../engine/types/entities";
+import type {
+  DetectionResult,
+  EntityType,
+  RedactionMode,
+  RedactionResult,
+} from "../engine/types/entities";
 import type { RedactionSettings } from "../schemas/redaction.schema";
 import type { DocumentState, ParsedCsvData } from "../types/application";
 
@@ -31,7 +36,11 @@ export interface WorkspaceContextValue {
   runSanitizationNow: () => void;
   resetPseudonymMappings: () => void;
   resetAllSettingsToDefaults: () => void;
-  exportCurrentDocument: () => Promise<{ filename: string; exportedAt: number; cloudSynced?: boolean } | null>;
+  exportCurrentDocument: () => Promise<{
+    filename: string;
+    exportedAt: number;
+    cloudSynced?: boolean;
+  } | null>;
   lastExportAt: number | null;
   lastError: string | null;
   isDeferredPending: boolean;

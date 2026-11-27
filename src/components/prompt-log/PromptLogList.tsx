@@ -4,13 +4,7 @@ import { EmptyState } from "../common/EmptyState";
 import { Skeleton } from "../common/Feedback";
 import { PromptLogCard } from "./PromptLogCard";
 
-export function PromptLogList({
-  logs,
-  isLoading,
-}: {
-  logs: PromptLog[];
-  isLoading: boolean;
-}) {
+export function PromptLogList({ logs, isLoading }: { logs: PromptLog[]; isLoading: boolean }) {
   if (isLoading) {
     return (
       <div className="space-y-3">

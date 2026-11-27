@@ -1,4 +1,13 @@
-import { Building2, HeartPulse, Landmark, Briefcase, UserCheck, Lock, Cpu, Globe } from "lucide-react";
+import {
+  Building2,
+  HeartPulse,
+  Landmark,
+  Briefcase,
+  UserCheck,
+  Lock,
+  Cpu,
+  Globe,
+} from "lucide-react";
 import { Card } from "../common/Card";
 
 const TARGET_DOMAINS = [

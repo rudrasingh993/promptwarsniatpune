@@ -10,7 +10,7 @@ import { DEFAULT_REDACTION_SETTINGS } from "../../../src/utils/constants";
 describe("CSV Parsing, Sanitization & Formula Protection", () => {
   it("preserves quoted values, commas, empty cells, and multi-line rows (Test 8)", () => {
     const csvInput = [
-      'name,email,phone,notes',
+      "name,email,phone,notes",
       '"Sharma, Rahul",rahul@example.test,9876543210,"Line 1',
       'Line 2"',
       'EmptyUser,,,"No PII here"',

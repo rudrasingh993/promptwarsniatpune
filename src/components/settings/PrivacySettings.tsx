@@ -19,7 +19,10 @@ export function PrivacySettings({
   return (
     <Card padding="md" className="space-y-4">
       <div className="flex items-center gap-2">
-        <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+        <ShieldCheck
+          className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+          aria-hidden="true"
+        />
         <h3 className="text-sm font-bold text-slate-900 dark:text-white">
           Privacy &amp; Persistence Controls
         </h3>

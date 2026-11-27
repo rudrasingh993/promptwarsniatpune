@@ -9,12 +9,7 @@ interface FileUploaderProps {
   onRemove: () => void;
 }
 
-export function FileUploader({
-  fileName,
-  fileSizeBytes,
-  sourceType,
-  onRemove,
-}: FileUploaderProps) {
+export function FileUploader({ fileName, fileSizeBytes, sourceType, onRemove }: FileUploaderProps) {
   if (!fileName) return null;
 
   return (

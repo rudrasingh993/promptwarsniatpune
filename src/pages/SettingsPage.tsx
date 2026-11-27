@@ -10,13 +10,8 @@ import { StorageSettings } from "../components/settings/StorageSettings";
 import { GoogleCloudStatusCard } from "../components/prompt-log/GoogleCloudStatusCard";
 
 export function SettingsPage() {
-  const {
-    settings,
-    updateSettings,
-    toggleCategory,
-    resetAllSettingsToDefaults,
-    clearSession,
-  } = useWorkspace();
+  const { settings, updateSettings, toggleCategory, resetAllSettingsToDefaults, clearSession } =
+    useWorkspace();
   const { addToast } = useToast();
 
   const handleClearAllLocal = async () => {

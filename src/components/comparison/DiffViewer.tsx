@@ -9,6 +9,8 @@ import { useToast } from "../../context/ToastContext";
 import { ComparisonLegend } from "./ComparisonLegend";
 import { OriginalDocumentViewer } from "./OriginalDocumentViewer";
 import { SanitizedDocumentViewer } from "./SanitizedDocumentViewer";
+import { InlineDiffView } from "./InlineDiffView";
+import { CsvComparisonTable } from "./CsvComparisonTable";
 
 interface DiffViewerProps {
   originalText: string;
@@ -22,6 +24,10 @@ interface DiffViewerProps {
 
 type DiffViewTab = "side-by-side" | "diff" | "original" | "sanitized" | "csv-table";
 
+/**
+ * Multi-view document comparison component supporting synchronized side-by-side scrolling,
+ * word-level inline diffs, single-pane mobile views, and structured CSV row/column comparison.
+ */
 export function DiffViewer({
   originalText,
   sanitizedText,
@@ -54,9 +60,7 @@ export function DiffViewer({
   };
 
   const diffChunks = useMemo(() => {
-    if (!originalText) return [];
-    // Guard against sluggish word-diffing on huge files (> 120k chars)
-    if (originalText.length > 120_000) return [];
+    if (!originalText || originalText.length > 120_000) return [];
     return diffWordsWithSpace(originalText, sanitizedText);
   }, [originalText, sanitizedText]);
 
@@ -110,7 +114,7 @@ export function DiffViewer({
           disabled={!sanitizedText}
           leftIcon={
             copied ? (
-              <Check className="h-3.5 w-3.5 text-emerald-600" />
+              <Check className="h-3.5 w-3.5 text-[#4A5D3F]" />
             ) : (
               <Copy className="h-3.5 w-3.5" />
             )
@@ -126,7 +130,7 @@ export function DiffViewer({
       {activeTab === "side-by-side" && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
-            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-red-700 dark:text-red-400">
+            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#991B1B] dark:text-[#FCA5A5]">
               Original Document
             </p>
             <OriginalDocumentViewer
@@ -137,7 +141,7 @@ export function DiffViewer({
             />
           </div>
           <div>
-            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#35442C] dark:text-[#A7BE96]">
               Sanitized Output
             </p>
             <SanitizedDocumentViewer
@@ -151,46 +155,7 @@ export function DiffViewer({
       )}
 
       {activeTab === "diff" && (
-        <div
-          aria-label="Unified inline diff comparison"
-          className="h-80 overflow-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 p-3.5 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words ps-scroll"
-        >
-          {!originalText ? (
-            <span className="text-slate-500">Load or paste a document to inspect diffs.</span>
-          ) : diffChunks.length === 0 ? (
-            <span className="text-slate-500">
-              Inline diff disabled for very large documents; use Side-by-Side view.
-            </span>
-          ) : (
-            diffChunks.map((part, idx) => {
-              if (part.removed) {
-                return (
-                  <del
-                    key={idx}
-                    className="rounded bg-red-100 px-1 text-red-900 line-through dark:bg-red-950/70 dark:text-red-300"
-                  >
-                    {part.value}
-                  </del>
-                );
-              }
-              if (part.added) {
-                return (
-                  <ins
-                    key={idx}
-                    className="rounded bg-emerald-100 px-1 font-semibold text-emerald-900 no-underline dark:bg-emerald-950/70 dark:text-emerald-300"
-                  >
-                    {part.value}
-                  </ins>
-                );
-              }
-              return (
-                <span key={idx} className="text-slate-600 dark:text-slate-400">
-                  {part.value}
-                </span>
-              );
-            })
-          )}
-        </div>
+        <InlineDiffView originalText={originalText} diffChunks={diffChunks} />
       )}
 
       {activeTab === "original" && (
@@ -202,65 +167,7 @@ export function DiffViewer({
       )}
 
       {activeTab === "csv-table" && originalCsv && sanitizedCsv && (
-        <div className="h-80 overflow-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 ps-scroll">
-          <table className="w-full text-left border-collapse text-xs font-mono">
-            <thead className="sticky top-0 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-              <tr>
-                <th className="px-3 py-2 text-slate-500 font-semibold">#</th>
-                {sanitizedCsv.headers.map((header, cIdx) => {
-                  const origHeader = originalCsv.headers[cIdx] ?? "";
-                  const changed = origHeader !== header;
-                  return (
-                    <th
-                      key={cIdx}
-                      className={`px-3 py-2 font-semibold ${
-                        changed
-                          ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
-                          : "text-slate-800 dark:text-slate-200"
-                      }`}
-                    >
-                      {header || `Column ${cIdx + 1}`}
-                    </th>
-                  );
-                })}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {sanitizedCsv.rows.slice(0, 200).map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-slate-50/70 dark:hover:bg-slate-900/40">
-                  <td className="px-3 py-2 text-slate-400">{rIdx + 1}</td>
-                  {row.map((cell, cIdx) => {
-                    const origCell = originalCsv.rows[rIdx]?.[cIdx] ?? "";
-                    const changed = origCell !== cell;
-                    return (
-                      <td
-                        key={cIdx}
-                        className={`px-3 py-2 align-top ${
-                          changed
-                            ? "bg-emerald-50/70 dark:bg-emerald-950/30"
-                            : "text-slate-700 dark:text-slate-300"
-                        }`}
-                      >
-                        {changed ? (
-                          <div className="space-y-0.5">
-                            <div className="text-[11px] text-red-700 dark:text-red-400 line-through">
-                              {origCell}
-                            </div>
-                            <div className="font-semibold text-emerald-800 dark:text-emerald-300">
-                              {cell}
-                            </div>
-                          </div>
-                        ) : (
-                          cell || <span className="text-slate-400 italic">empty</span>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <CsvComparisonTable originalCsv={originalCsv} sanitizedCsv={sanitizedCsv} />
       )}
     </div>
   );

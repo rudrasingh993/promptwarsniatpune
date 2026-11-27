@@ -5,7 +5,7 @@ import type {
   EntityType,
 } from "../types/entities";
 import type { EnabledCategories } from "../../schemas/redaction.schema";
-import { createEmptyCategoryCounts } from "../../utils/helpers";
+import { createCategoryRecord, createEmptyCategoryCounts } from "../../utils/helpers";
 import { resolveOverlaps } from "../overlap/resolveOverlaps";
 import { detectEmails } from "./emailDetector";
 import { detectIndianPhones } from "./phoneDetector";
@@ -22,10 +22,30 @@ import { detectMacAddresses } from "./macAddressDetector";
 import { detectImeiNumbers } from "./imeiDetector";
 import { detectApiKeys } from "./apiKeyDetector";
 
-export function detectPII(
-  text: string,
-  enabledCategories: EnabledCategories
-): DetectionResult {
+const DETECTOR_MAP: Record<
+  Exclude<EntityType, "CREDIT_CARD">,
+  (text: string) => CandidateMatch[]
+> = {
+  API_KEY: detectApiKeys,
+  IMEI: detectImeiNumbers,
+  AADHAAR: detectAadhaar,
+  GSTIN: detectGstin,
+  PAN: detectPan,
+  PASSPORT: detectPassports,
+  IFSC: detectIfsc,
+  UPI_ID: detectUpiIds,
+  EMAIL: detectEmails,
+  IPV6: detectIPv6,
+  IPV4: detectIPv4,
+  MAC_ADDRESS: detectMacAddresses,
+  PHONE: detectIndianPhones,
+};
+
+/**
+ * Runs deterministic client-side PII detection across all enabled categories,
+ * resolves overlapping spans by category priority, and computes aggregate stats.
+ */
+export function detectPII(text: string, enabledCategories: EnabledCategories): DetectionResult {
   const startTime = performance.now();
 
   if (!text) {
@@ -45,70 +65,23 @@ export function detectPII(
   const candidates: CandidateMatch[] = [];
   let rejectedCreditCardCandidates = 0;
 
-  if (enabledCategories.API_KEY) {
-    candidates.push(...detectApiKeys(text));
-  }
-  if (enabledCategories.IMEI) {
-    candidates.push(...detectImeiNumbers(text));
-  }
   if (enabledCategories.CREDIT_CARD) {
     const ccResult = detectCreditCards(text);
     candidates.push(...ccResult.matches);
     rejectedCreditCardCandidates = ccResult.rejectedCount;
   }
-  if (enabledCategories.AADHAAR) {
-    candidates.push(...detectAadhaar(text));
-  }
-  if (enabledCategories.GSTIN) {
-    candidates.push(...detectGstin(text));
-  }
-  if (enabledCategories.PAN) {
-    candidates.push(...detectPan(text));
-  }
-  if (enabledCategories.PASSPORT) {
-    candidates.push(...detectPassports(text));
-  }
-  if (enabledCategories.IFSC) {
-    candidates.push(...detectIfsc(text));
-  }
-  if (enabledCategories.UPI_ID) {
-    candidates.push(...detectUpiIds(text));
-  }
-  if (enabledCategories.EMAIL) {
-    candidates.push(...detectEmails(text));
-  }
-  if (enabledCategories.IPV6) {
-    candidates.push(...detectIPv6(text));
-  }
-  if (enabledCategories.IPV4) {
-    candidates.push(...detectIPv4(text));
-  }
-  if (enabledCategories.MAC_ADDRESS) {
-    candidates.push(...detectMacAddresses(text));
-  }
-  if (enabledCategories.PHONE) {
-    candidates.push(...detectIndianPhones(text));
+
+  for (const [category, detector] of Object.entries(DETECTOR_MAP) as Array<
+    [Exclude<EntityType, "CREDIT_CARD">, (text: string) => CandidateMatch[]]
+  >) {
+    if (enabledCategories[category]) {
+      candidates.push(...detector(text));
+    }
   }
 
   const entities = resolveOverlaps(candidates);
-
   const countsByCategory = createEmptyCategoryCounts();
-  const uniqueSets: Record<EntityType, Set<string>> = {
-    EMAIL: new Set(),
-    PHONE: new Set(),
-    IPV4: new Set(),
-    IPV6: new Set(),
-    PAN: new Set(),
-    AADHAAR: new Set(),
-    CREDIT_CARD: new Set(),
-    GSTIN: new Set(),
-    PASSPORT: new Set(),
-    IFSC: new Set(),
-    UPI_ID: new Set(),
-    MAC_ADDRESS: new Set(),
-    IMEI: new Set(),
-    API_KEY: new Set(),
-  };
+  const uniqueSets = createCategoryRecord(() => new Set<string>());
 
   for (const entity of entities) {
     countsByCategory[entity.type] += 1;

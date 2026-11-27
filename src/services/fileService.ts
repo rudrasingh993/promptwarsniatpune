@@ -70,9 +70,7 @@ export async function validateAndReadFile(
 
   const extension = getFileExtension(file.name);
   if (
-    !SUPPORTED_FILE_EXTENSIONS.includes(
-      extension as (typeof SUPPORTED_FILE_EXTENSIONS)[number]
-    )
+    !SUPPORTED_FILE_EXTENSIONS.includes(extension as (typeof SUPPORTED_FILE_EXTENSIONS)[number])
   ) {
     throw new FileValidationError(
       `Unsupported file extension "${extension || "none"}". Only .txt and .csv files are supported.`
@@ -99,8 +97,7 @@ export async function validateAndReadFile(
     );
   }
 
-  const sourceType: Extract<SourceType, "TXT" | "CSV"> =
-    extension === ".csv" ? "CSV" : "TXT";
+  const sourceType: Extract<SourceType, "TXT" | "CSV"> = extension === ".csv" ? "CSV" : "TXT";
 
   FileMetadataSchema.parse({
     extension: extension as ".txt" | ".csv",

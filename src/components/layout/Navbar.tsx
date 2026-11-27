@@ -60,9 +60,7 @@ export function Navbar() {
                     aria-label={btn.aria}
                     aria-pressed={active}
                     className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${
-                      active
-                        ? "bg-[#4A5D3F] text-white"
-                        : "text-[#A3A093] hover:text-white"
+                      active ? "bg-[#4A5D3F] text-white" : "text-[#A3A093] hover:text-white"
                     }`}
                   >
                     {btn.label}
@@ -164,7 +162,11 @@ export function Navbar() {
           <div className="flex items-center justify-between pt-2 border-t border-[#DDD7C8] dark:border-[#2B2E26]">
             <ThemeSwitcher />
             <Link to="/workspace" onClick={() => setMobileOpen(false)}>
-              <Button variant="secondary" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
+              <Button
+                variant="secondary"
+                size="sm"
+                rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+              >
                 Launch Workspace
               </Button>
             </Link>

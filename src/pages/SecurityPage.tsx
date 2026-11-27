@@ -64,8 +64,9 @@ export function SecurityPage() {
               No Document Persistence
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Source text, sanitized text, and pseudonym maps stay strictly in React memory. Reloading
-              or clicking Clear Session discards them. IndexedDB stores aggregate counts only.
+              Source text, sanitized text, and pseudonym maps stay strictly in React memory.
+              Reloading or clicking Clear Session discards them. IndexedDB stores aggregate counts
+              only.
             </p>
           </Card>
 
@@ -87,7 +88,8 @@ export function SecurityPage() {
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               All uploaded text is rendered as escaped React nodes without HTML interpretation. CSV
-              exports preserve RFC-4180 quoting and neutralize dangerous spreadsheet formula prefixes.
+              exports preserve RFC-4180 quoting and neutralize dangerous spreadsheet formula
+              prefixes.
             </p>
           </Card>
         </div>
@@ -100,15 +102,17 @@ export function SecurityPage() {
         >
           <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200">
             <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
-            <h2 className="text-base font-bold">Security Limitations & Responsible-Use Disclaimer</h2>
+            <h2 className="text-base font-bold">
+              Security Limitations & Responsible-Use Disclaimer
+            </h2>
           </div>
           <ul className="list-disc pl-5 space-y-1.5 text-xs text-amber-900 dark:text-amber-200">
             {USER_ADVISORIES.map((item) => (
               <li key={item}>{item}</li>
             ))}
             <li>
-              JavaScript garbage collection is not a cryptographic memory-zeroization guarantee; close
-              sensitive browser tabs after completing confidential work on shared machines.
+              JavaScript garbage collection is not a cryptographic memory-zeroization guarantee;
+              close sensitive browser tabs after completing confidential work on shared machines.
             </li>
           </ul>
         </Card>
@@ -126,7 +130,9 @@ export function SecurityPage() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs hover:border-blue-400 transition-colors"
               >
-                <span className="font-semibold text-slate-800 dark:text-slate-200">{ref.title}</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-200">
+                  {ref.title}
+                </span>
                 <ExternalLink className="h-3.5 w-3.5 text-slate-400 shrink-0" />
               </a>
             ))}

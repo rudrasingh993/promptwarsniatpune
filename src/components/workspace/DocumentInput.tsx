@@ -74,9 +74,7 @@ export function DocumentInput() {
     <Card padding="md" className="flex flex-col gap-4 h-full">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-            1. Document Input
-          </h2>
+          <h2 className="text-sm font-bold text-slate-900 dark:text-white">1. Document Input</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Paste raw text or load a .txt / .csv file
           </p>
@@ -118,7 +116,10 @@ export function DocumentInput() {
               className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-left text-[11px] font-medium text-slate-700 dark:text-slate-200 hover:border-blue-400 hover:text-blue-700 dark:hover:border-blue-600 dark:hover:text-blue-300 transition-colors cursor-pointer"
             >
               {preset.sourceType === "CSV" ? (
-                <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
+                <FileSpreadsheet
+                  className="h-3.5 w-3.5 text-emerald-600 shrink-0"
+                  aria-hidden="true"
+                />
               ) : (
                 <FileText className="h-3.5 w-3.5 text-blue-600 shrink-0" aria-hidden="true" />
               )}

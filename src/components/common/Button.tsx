@@ -23,10 +23,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-white hover:bg-[#EFECE4] text-[#141413] border border-[#DDD7C8] dark:bg-[#161714] dark:hover:bg-[#1E201B] dark:text-[#F4F1EA] dark:border-[#2B2E26]",
   ghost:
     "bg-transparent hover:bg-[#EFECE4] text-[#5C5A52] hover:text-[#141413] dark:hover:bg-[#1E201B] dark:text-[#A3A093] dark:hover:text-[#F4F1EA] border border-transparent",
-  danger:
-    "bg-[#991B1B] hover:bg-[#7F1D1D] text-white shadow-xs border border-transparent",
-  success:
-    "bg-[#3F6212] hover:bg-[#365314] text-white shadow-xs border border-transparent",
+  danger: "bg-[#991B1B] hover:bg-[#7F1D1D] text-white shadow-xs border border-transparent",
+  success: "bg-[#3F6212] hover:bg-[#365314] text-white shadow-xs border border-transparent",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -54,12 +52,8 @@ export function Button({
     <motion.button
       type={type}
       disabled={isDisabled}
-      whileTap={
-        isDisabled || prefersReducedMotion ? undefined : { scale: 0.98, y: 0.5 }
-      }
-      whileHover={
-        isDisabled || prefersReducedMotion ? undefined : { y: -1 }
-      }
+      whileTap={isDisabled || prefersReducedMotion ? undefined : { scale: 0.98, y: 0.5 }}
+      whileHover={isDisabled || prefersReducedMotion ? undefined : { y: -1 }}
       transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
       className={`inline-flex items-center justify-center font-medium tracking-tight transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A5D3F] disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}

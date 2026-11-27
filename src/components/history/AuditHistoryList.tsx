@@ -10,11 +10,7 @@ interface AuditHistoryListProps {
   onDelete: (id: string) => void;
 }
 
-export function AuditHistoryList({
-  records,
-  isLoading,
-  onDelete,
-}: AuditHistoryListProps) {
+export function AuditHistoryList({ records, isLoading, onDelete }: AuditHistoryListProps) {
   if (isLoading) {
     return (
       <div className="space-y-3">

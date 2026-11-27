@@ -35,9 +35,7 @@ export function DragDropZone({ onFileLoaded }: DragDropZoneProps) {
     } catch (err) {
       setProgress(null);
       setError(
-        err instanceof FileValidationError
-          ? err.message
-          : "Could not read the selected file."
+        err instanceof FileValidationError ? err.message : "Could not read the selected file."
       );
     }
   };
@@ -53,11 +51,7 @@ export function DragDropZone({ onFileLoaded }: DragDropZoneProps) {
   return (
     <div className="space-y-2.5">
       <motion.div
-        animate={
-          isDragging && !prefersReducedMotion
-            ? { scale: 1.015 }
-            : { scale: 1 }
-        }
+        animate={isDragging && !prefersReducedMotion ? { scale: 1.015 } : { scale: 1 }}
         transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
         onDragOver={(e) => {
           e.preventDefault();

@@ -39,7 +39,8 @@ export const SAMPLE_PRESETS: readonly SamplePreset[] = [
     id: "cybercrime",
     label: "Cyber Incident & Grievance Report (.txt)",
     shortLabel: "Cyber Incident",
-    description: "Synthetic cyber incident log with suspect IPs, complainant mobile, PAN, Aadhaar, and card.",
+    description:
+      "Synthetic cyber incident log with suspect IPs, complainant mobile, PAN, Aadhaar, and card.",
     sourceType: "TEXT",
     fileName: "synthetic-incident-report.txt",
     content: `SYNTHETIC CYBER INCIDENT & GRIEVANCE LOG
@@ -58,7 +59,8 @@ Summary: Complainant reported unauthorized phishing attempt from 203.0.113.45. F
     id: "banking-csv",
     label: "FinTech Support Tickets (.csv)",
     shortLabel: "Banking CSV",
-    description: "Structured CSV with quoted commas, empty cells, multi-line notes, emails, phones, and cards.",
+    description:
+      "Structured CSV with quoted commas, empty cells, multi-line notes, emails, phones, and cards.",
     sourceType: "CSV",
     fileName: "synthetic-fintech-tickets.csv",
     content: `ticket_id,customer_name,contact_email,mobile_number,pan_id,card_number,notes
@@ -71,7 +73,8 @@ TCK-103,"Nair, Meera",ananya.verma@example.test,09876543210,ABCDE1234F,453201511
     id: "healthcare",
     label: "Clinical Intake & Telemetry Note (.txt)",
     shortLabel: "Healthcare Note",
-    description: "Synthetic patient support record with Aadhaar, PAN, mobile, email, and terminal IPv4.",
+    description:
+      "Synthetic patient support record with Aadhaar, PAN, mobile, email, and terminal IPv4.",
     sourceType: "TEXT",
     fileName: "synthetic-clinical-note.txt",
     content: `SYNTHETIC CLINICAL SUPPORT RECORD

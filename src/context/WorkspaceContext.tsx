@@ -1,17 +1,6 @@
-import React, {
-  useCallback,
-  useDeferredValue,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-import type {
-  EntityType,
-  PseudonymMap,
-  RedactionMode,
-} from "../engine/types/entities";
+import type { EntityType, PseudonymMap, RedactionMode } from "../engine/types/entities";
 import type { RedactionSettings } from "../schemas/redaction.schema";
 import { RedactionSettingsSchema } from "../schemas/redaction.schema";
 import type { DocumentState, ParsedCsvData } from "../types/application";

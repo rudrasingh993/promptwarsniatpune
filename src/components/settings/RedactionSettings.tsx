@@ -3,20 +3,24 @@ import type { RedactionSettings as RedactionSettingsType } from "../../schemas/r
 import { REDACTION_MODE_INFO } from "../../utils/constants";
 import { Card } from "../common/Card";
 import { Dropdown } from "../common/Dropdown";
+import { PartialMaskFields } from "../redaction/PartialMaskFields";
 
 interface RedactionSettingsProps {
   settings: RedactionSettingsType;
   onUpdate: (patch: Partial<RedactionSettingsType>) => void;
 }
 
+/**
+ * Settings section for default redaction mode, full-mask replacement label, and partial visibility.
+ */
 export function RedactionSettings({ settings, onUpdate }: RedactionSettingsProps) {
   return (
     <Card padding="md" className="space-y-4">
       <div>
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+        <h3 className="text-sm font-bold text-[#141413] dark:text-[#F4F1EA]">
           Default Redaction Configuration
         </h3>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-[#5C5A52] dark:text-[#A3A093]">
           Customize default redaction mode, full-mask replacement label, and partial visibility.
         </p>
       </div>
@@ -35,7 +39,7 @@ export function RedactionSettings({ settings, onUpdate }: RedactionSettingsProps
         <div>
           <label
             htmlFor="settings-replacement-label"
-            className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1"
+            className="block text-xs font-medium text-[#5C5A52] dark:text-[#A3A093] mb-1"
           >
             Default Replacement Label
           </label>
@@ -48,97 +52,17 @@ export function RedactionSettings({ settings, onUpdate }: RedactionSettingsProps
               const cleaned = e.target.value.replace(/[<>]/g, "");
               if (cleaned.trim()) onUpdate({ replacementLabel: cleaned });
             }}
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-mono text-sm text-slate-900 dark:text-slate-100"
+            className="w-full rounded-lg border border-[#DDD7C8] dark:border-[#2B2E26] bg-white dark:bg-[#161714] px-3 py-2 font-mono text-sm text-[#141413] dark:text-[#F4F1EA]"
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-        <div>
-          <label
-            htmlFor="settings-vis-email"
-            className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1"
-          >
-            Email Prefix (0–3)
-          </label>
-          <input
-            id="settings-vis-email"
-            type="number"
-            min={0}
-            max={3}
-            value={settings.visibleEmailCharacters}
-            onChange={(e) =>
-              onUpdate({
-                visibleEmailCharacters: Math.min(3, Math.max(0, Number(e.target.value) || 0)),
-              })
-            }
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm"
-          />
-        </div>
-        <div>
-          <label
-            htmlFor="settings-vis-phone"
-            className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1"
-          >
-            Phone Digits (0–4)
-          </label>
-          <input
-            id="settings-vis-phone"
-            type="number"
-            min={0}
-            max={4}
-            value={settings.visiblePhoneDigits}
-            onChange={(e) =>
-              onUpdate({
-                visiblePhoneDigits: Math.min(4, Math.max(0, Number(e.target.value) || 0)),
-              })
-            }
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm"
-          />
-        </div>
-        <div>
-          <label
-            htmlFor="settings-vis-card"
-            className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1"
-          >
-            Card Digits (0–4)
-          </label>
-          <input
-            id="settings-vis-card"
-            type="number"
-            min={0}
-            max={4}
-            value={settings.visibleCardDigits}
-            onChange={(e) =>
-              onUpdate({
-                visibleCardDigits: Math.min(4, Math.max(0, Number(e.target.value) || 0)),
-              })
-            }
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm"
-          />
-        </div>
-        <div>
-          <label
-            htmlFor="settings-vis-aadhaar"
-            className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1"
-          >
-            Aadhaar Digits (0–4)
-          </label>
-          <input
-            id="settings-vis-aadhaar"
-            type="number"
-            min={0}
-            max={4}
-            value={settings.visibleAadhaarDigits}
-            onChange={(e) =>
-              onUpdate({
-                visibleAadhaarDigits: Math.min(4, Math.max(0, Number(e.target.value) || 0)),
-              })
-            }
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm"
-          />
-        </div>
-      </div>
+      <PartialMaskFields
+        settings={settings}
+        onUpdate={onUpdate}
+        idPrefix="settings-vis"
+        columnsClass="grid-cols-2 sm:grid-cols-4"
+      />
     </Card>
   );
 }
