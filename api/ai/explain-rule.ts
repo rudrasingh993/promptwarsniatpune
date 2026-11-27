@@ -184,6 +184,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   const model = getConfiguredGeminiModel();
+  const promptContent = buildTrustedPrompt(parsedRequest.data);
 
   async function callGemini(targetModel: string) {
     const genAI = createGeminiClient();
@@ -193,7 +194,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return Promise.race([
       genAI.models.generateContent({
         model: targetModel,
-        contents: buildTrustedPrompt(parsedRequest.data),
+        contents: promptContent,
         config: {
           systemInstruction: SYSTEM_INSTRUCTION,
           responseMimeType: "application/json",
