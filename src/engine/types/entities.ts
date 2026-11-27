@@ -5,7 +5,14 @@ export type EntityType =
   | "IPV6"
   | "PAN"
   | "AADHAAR"
-  | "CREDIT_CARD";
+  | "CREDIT_CARD"
+  | "GSTIN"
+  | "PASSPORT"
+  | "IFSC"
+  | "UPI_ID"
+  | "MAC_ADDRESS"
+  | "IMEI"
+  | "API_KEY";
 
 export type RedactionMode = "FULL" | "PARTIAL" | "PSEUDONYMIZATION";
 
@@ -43,6 +50,13 @@ export interface PseudonymMap {
   PAN: Map<string, string>;
   AADHAAR: Map<string, string>;
   CREDIT_CARD: Map<string, string>;
+  GSTIN: Map<string, string>;
+  PASSPORT: Map<string, string>;
+  IFSC: Map<string, string>;
+  UPI_ID: Map<string, string>;
+  MAC_ADDRESS: Map<string, string>;
+  IMEI: Map<string, string>;
+  API_KEY: Map<string, string>;
 }
 
 export interface DetectionStats {

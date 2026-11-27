@@ -124,6 +124,13 @@ export function processCsvDocument(
     PAN: new Set(),
     AADHAAR: new Set(),
     CREDIT_CARD: new Set(),
+    GSTIN: new Set(),
+    PASSPORT: new Set(),
+    IFSC: new Set(),
+    UPI_ID: new Set(),
+    MAC_ADDRESS: new Set(),
+    IMEI: new Set(),
+    API_KEY: new Set(),
   };
 
   let rejectedCreditCardCandidates = 0;

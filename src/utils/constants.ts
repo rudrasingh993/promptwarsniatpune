@@ -17,12 +17,19 @@ export const SUPPORTED_MIME_TYPES = [
 ] as const;
 
 export const ENTITY_PRIORITY: readonly EntityType[] = [
+  "API_KEY",
+  "IMEI",
   "CREDIT_CARD",
   "AADHAAR",
+  "GSTIN",
   "PAN",
+  "PASSPORT",
+  "IFSC",
+  "UPI_ID",
   "EMAIL",
   "IPV6",
   "IPV4",
+  "MAC_ADDRESS",
   "PHONE",
 ] as const;
 
@@ -34,6 +41,13 @@ export const ALL_ENTITY_TYPES: readonly EntityType[] = [
   "PAN",
   "AADHAAR",
   "CREDIT_CARD",
+  "GSTIN",
+  "PASSPORT",
+  "IFSC",
+  "UPI_ID",
+  "MAC_ADDRESS",
+  "IMEI",
+  "API_KEY",
 ] as const;
 
 export interface EntityMetadata {
@@ -148,6 +162,104 @@ export const ENTITY_METADATA: Record<EntityType, EntityMetadata> = {
       "bg-red-100/85 text-red-900 border-b-2 border-red-500 dark:bg-red-900/50 dark:text-red-100 dark:border-red-400",
     chartColor: "#DC2626",
   },
+  GSTIN: {
+    type: "GSTIN",
+    label: "Indian GSTIN",
+    shortLabel: "GSTIN",
+    description: "15-character GST Identification Number with Mod-36 checksum",
+    detectionMethod: "Pattern + Mod-36 checksum validation",
+    validationLabel: "Mod-36 checksum",
+    colorClass: "text-emerald-700 dark:text-emerald-400",
+    badgeClass:
+      "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
+    highlightClass:
+      "bg-emerald-100/85 text-emerald-900 border-b-2 border-emerald-500 dark:bg-emerald-900/50 dark:text-emerald-100 dark:border-emerald-400",
+    chartColor: "#059669",
+  },
+  PASSPORT: {
+    type: "PASSPORT",
+    label: "Indian Passport",
+    shortLabel: "Passport",
+    description: "8-character Indian Passport format (1 letter + 7 digits)",
+    detectionMethod: "Format & boundary matching",
+    validationLabel: "Passport format",
+    colorClass: "text-indigo-600 dark:text-indigo-400",
+    badgeClass:
+      "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
+    highlightClass:
+      "bg-indigo-100/85 text-indigo-900 border-b-2 border-indigo-500 dark:bg-indigo-900/50 dark:text-indigo-100 dark:border-indigo-400",
+    chartColor: "#4F46E5",
+  },
+  IFSC: {
+    type: "IFSC",
+    label: "Bank IFSC Code",
+    shortLabel: "IFSC",
+    description: "11-character Indian Financial System Code",
+    detectionMethod: "Regex [A-Z]{4}0[A-Z0-9]{6}",
+    validationLabel: "IFSC format",
+    colorClass: "text-sky-700 dark:text-sky-400",
+    badgeClass:
+      "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800",
+    highlightClass:
+      "bg-sky-100/85 text-sky-900 border-b-2 border-sky-500 dark:bg-sky-900/50 dark:text-sky-100 dark:border-sky-400",
+    chartColor: "#0284C7",
+  },
+  UPI_ID: {
+    type: "UPI_ID",
+    label: "UPI Payment ID",
+    shortLabel: "UPI",
+    description: "Unified Payments Interface Virtual Payment Addresses",
+    detectionMethod: "VPA handle matching",
+    validationLabel: "UPI handle",
+    colorClass: "text-fuchsia-700 dark:text-fuchsia-400",
+    badgeClass:
+      "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-950/60 dark:text-fuchsia-300 dark:border-fuchsia-800",
+    highlightClass:
+      "bg-fuchsia-100/85 text-fuchsia-900 border-b-2 border-fuchsia-500 dark:bg-fuchsia-900/50 dark:text-fuchsia-100 dark:border-fuchsia-400",
+    chartColor: "#C026D3",
+  },
+  MAC_ADDRESS: {
+    type: "MAC_ADDRESS",
+    label: "MAC Address",
+    shortLabel: "MAC",
+    description: "6-octet hardware network interface address",
+    detectionMethod: "Hex-pair colon/hyphen pattern",
+    validationLabel: "MAC-48 format",
+    colorClass: "text-slate-700 dark:text-slate-300",
+    badgeClass:
+      "bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+    highlightClass:
+      "bg-slate-200/85 text-slate-900 border-b-2 border-slate-500 dark:bg-slate-700/70 dark:text-slate-100 dark:border-slate-400",
+    chartColor: "#475569",
+  },
+  IMEI: {
+    type: "IMEI",
+    label: "Device IMEI",
+    shortLabel: "IMEI",
+    description: "Context-labeled 15-digit mobile IMEI with Luhn validation",
+    detectionMethod: "Context pattern + Luhn check",
+    validationLabel: "Luhn algorithm",
+    colorClass: "text-lime-700 dark:text-lime-400",
+    badgeClass:
+      "bg-lime-50 text-lime-700 border-lime-200 dark:bg-lime-950/60 dark:text-lime-300 dark:border-lime-800",
+    highlightClass:
+      "bg-lime-100/85 text-lime-900 border-b-2 border-lime-500 dark:bg-lime-900/50 dark:text-lime-100 dark:border-lime-400",
+    chartColor: "#65A30D",
+  },
+  API_KEY: {
+    type: "API_KEY",
+    label: "API Key / Token",
+    shortLabel: "Secret",
+    description: "Cloud API keys, GitHub PATs, and JWT bearer tokens",
+    detectionMethod: "Prefix & JWT signature scan",
+    validationLabel: "Token format",
+    colorClass: "text-rose-700 dark:text-rose-400",
+    badgeClass:
+      "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
+    highlightClass:
+      "bg-rose-100/85 text-rose-900 border-b-2 border-rose-500 dark:bg-rose-900/50 dark:text-rose-100 dark:border-rose-400",
+    chartColor: "#E11D48",
+  },
 };
 
 export const REDACTION_MODE_INFO: Record<
@@ -189,6 +301,13 @@ export const DEFAULT_REDACTION_SETTINGS: RedactionSettings = {
     PAN: true,
     AADHAAR: true,
     CREDIT_CARD: true,
+    GSTIN: true,
+    PASSPORT: true,
+    IFSC: true,
+    UPI_ID: true,
+    MAC_ADDRESS: true,
+    IMEI: true,
+    API_KEY: true,
   },
   scanCsvHeaders: false,
   retainLocalHistory: true,

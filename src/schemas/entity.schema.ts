@@ -8,6 +8,13 @@ export const EntityTypeSchema = z.enum([
   "PAN",
   "AADHAAR",
   "CREDIT_CARD",
+  "GSTIN",
+  "PASSPORT",
+  "IFSC",
+  "UPI_ID",
+  "MAC_ADDRESS",
+  "IMEI",
+  "API_KEY",
 ]);
 
 export const ConfidenceLevelSchema = z.enum(["HIGH", "MEDIUM"]);

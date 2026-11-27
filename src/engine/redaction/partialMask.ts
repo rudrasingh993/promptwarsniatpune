@@ -103,5 +103,32 @@ export function applyPartialMask(
       return maskIPv4Partial(entity.normalizedValue);
     case "IPV6":
       return maskIPv6Partial(entity.value);
+    case "GSTIN": {
+      const g = entity.normalizedValue;
+      return `${g.slice(0, 2)}XXXXXXXXXX${g.slice(-3)}`;
+    }
+    case "PASSPORT": {
+      const p = entity.normalizedValue;
+      return `${p[0]}XXXXX${p.slice(-2)}`;
+    }
+    case "IFSC": {
+      const i = entity.normalizedValue;
+      return `${i.slice(0, 4)}0XXXX${i.slice(-2)}`;
+    }
+    case "UPI_ID":
+      return maskEmailPartial(entity.value, settings.visibleEmailCharacters);
+    case "MAC_ADDRESS": {
+      const sep = entity.value.includes("-") ? "-" : ":";
+      const parts = entity.normalizedValue.split(":");
+      return `xx${sep}xx${sep}xx${sep}xx${sep}${parts[4] ?? "xx"}${sep}${parts[5] ?? "xx"}`;
+    }
+    case "IMEI": {
+      const imei = entity.normalizedValue;
+      return `XXXXXXXXXXX${imei.slice(-4)}`;
+    }
+    case "API_KEY": {
+      const k = entity.value;
+      return `${k.slice(0, 4)}...${k.slice(-4)}`;
+    }
   }
 }

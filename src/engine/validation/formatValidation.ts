@@ -50,3 +50,47 @@ export function normalizeIndianPhoneDigits(raw: string): string | null {
 
   return tenDigits;
 }
+
+const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
+const GSTIN_CHARSET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+/**
+ * Validates 15-character Indian GSTIN format and Mod-36 check digit.
+ */
+export function isValidGstinChecksum(rawGstin: string): boolean {
+  const gstin = rawGstin.toUpperCase();
+  if (!GSTIN_REGEX.test(gstin)) {
+    return false;
+  }
+  const stateCode = Number(gstin.slice(0, 2));
+  if (stateCode < 1 || stateCode > 38) {
+    return false;
+  }
+
+  let factor = 1;
+  let sum = 0;
+  for (let i = 0; i < 14; i++) {
+    const codePoint = GSTIN_CHARSET.indexOf(gstin[i]);
+    if (codePoint === -1) return false;
+    const product = codePoint * factor;
+    factor = factor === 1 ? 2 : 1;
+    const addend = Math.floor(product / 36) + (product % 36);
+    sum += addend;
+  }
+
+  const checkCodePoint = (36 - (sum % 36)) % 36;
+  return GSTIN_CHARSET[checkCodePoint] === gstin[14];
+}
+
+export function isValidIndianPassport(raw: string): boolean {
+  const normalized = raw.replace(/\s+/g, "").toUpperCase();
+  return /^[A-PR-WY][1-9]\d{5}[1-9]$/.test(normalized);
+}
+
+export function isValidIfscFormat(raw: string): boolean {
+  return /^[A-Z]{4}0[A-Z0-9]{6}$/.test(raw.toUpperCase());
+}
+
+export function isValidMacAddress(raw: string): boolean {
+  return /^(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$/.test(raw);
+}

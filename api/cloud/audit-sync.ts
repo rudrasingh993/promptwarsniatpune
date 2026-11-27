@@ -16,6 +16,13 @@ const EntityCountsSchema = z
     PAN: z.number().int().nonnegative(),
     AADHAAR: z.number().int().nonnegative(),
     CREDIT_CARD: z.number().int().nonnegative(),
+    GSTIN: z.number().int().nonnegative().default(0),
+    PASSPORT: z.number().int().nonnegative().default(0),
+    IFSC: z.number().int().nonnegative().default(0),
+    UPI_ID: z.number().int().nonnegative().default(0),
+    MAC_ADDRESS: z.number().int().nonnegative().default(0),
+    IMEI: z.number().int().nonnegative().default(0),
+    API_KEY: z.number().int().nonnegative().default(0),
   })
   .strict();
 

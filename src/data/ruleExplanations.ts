@@ -147,6 +147,132 @@ const ENTITY_BASE_EXPLANATIONS: Record<EntityType, EntityRuleContent> = {
         "लुहन जांच केवल गणितीय चेकसम सत्यापित करती है, यह कार्ड के सक्रिय या वैध होने का प्रमाण नहीं है।",
     },
   },
+  GSTIN: {
+    en: {
+      title: "Indian GSTIN Detection & Mod-36 Checksum",
+      explanation:
+        "The 15-character Goods and Services Tax Identification Number (GSTIN) embeds state code, PAN, entity number, and a Mod-36 check digit.",
+      detectionMethod:
+        "Regex format validation combined with the official Mod-36 weighted checksum algorithm; prioritized over PAN so the embedded 10-character PAN is not double-matched.",
+      limitations:
+        "Passing the Mod-36 checksum confirms structural validity only and does not verify active GST portal registration.",
+    },
+    hi: {
+      title: "भारतीय GSTIN पहचान और Mod-36 चेकसम",
+      explanation:
+        "15-अक्षरों वाले GSTIN में राज्य कोड, PAN और Mod-36 चेक डिजिट शामिल होता है।",
+      detectionMethod: "Mod-36 चेकसम सत्यापन और PAN से उच्च प्राथमिकता।",
+      limitations: "यह केवल संरचनात्मक जांच है, आधिकारिक GST पोर्टल सत्यापन नहीं।",
+    },
+  },
+  PASSPORT: {
+    en: {
+      title: "Indian Passport Number Format Detection",
+      explanation:
+        "Indian passport numbers follow an 8-character alphanumeric structure beginning with an uppercase letter followed by seven digits.",
+      detectionMethod:
+        "Boundary-guarded pattern matching [A-PR-WY][1-9]\\d{5}[1-9].",
+      limitations:
+        "Format matching does not verify passport issuance or validity; alphanumeric ticket codes with the same shape may match.",
+    },
+    hi: {
+      title: "भारतीय पासपोर्ट नंबर पहचान",
+      explanation:
+        "भारतीय पासपोर्ट नंबर 1 अक्षर और 7 अंकों की 8-अक्षरीय संरचना का पालन करते हैं।",
+      detectionMethod: "सीमा-जांच के साथ पैटर्न मिलान।",
+      limitations: "प्रारूप पहचान आधिकारिक पासपोर्ट सत्यापन नहीं करती है।",
+    },
+  },
+  IFSC: {
+    en: {
+      title: "Indian Bank IFSC Code Detection",
+      explanation:
+        "The 11-character Indian Financial System Code (IFSC) identifies bank branches in NEFT/RTGS/IMPS transfers, with '0' fixed at position 5.",
+      detectionMethod:
+        "Boundary-checked [A-Z]{4}0[A-Z0-9]{6} pattern matching.",
+      limitations:
+        "Identifies IFSC-shaped codes without querying the RBI branch directory.",
+    },
+    hi: {
+      title: "बैंक IFSC कोड पहचान",
+      explanation:
+        "11-अक्षरों का IFSC कोड बैंक शाखा की पहचान करता है जिसमें 5वां अक्षर हमेशा '0' होता है।",
+      detectionMethod: "[A-Z]{4}0[A-Z0-9]{6} पैटर्न मिलान।",
+      limitations: "यह RBI निर्देशिका से शाखा की सक्रियता सत्यापित नहीं करता।",
+    },
+  },
+  UPI_ID: {
+    en: {
+      title: "UPI Virtual Payment Address (VPA) Detection",
+      explanation:
+        "UPI handles (e.g., user@okicici, merchant@ybl) route instant bank payments and expose financial routing metadata.",
+      detectionMethod:
+        "Known PSP handle matching prioritized above standard EMAIL detection so payment handles are classified specifically as UPI_ID.",
+      limitations:
+        "Custom corporate or uncommon PSP suffixes outside the built-in list are classified as EMAIL.",
+    },
+    hi: {
+      title: "UPI पेमेंट आईडी पहचान",
+      explanation:
+        "UPI हैंडल (जैसे user@okicici) त्वरित भुगतान की पहचान करते हैं।",
+      detectionMethod: "प्रमुख UPI हैंडल मिलान जिसे EMAIL से अधिक प्राथमिकता दी गई है।",
+      limitations: "अज्ञात PSP डोमेन EMAIL के रूप में वर्गीकृत हो सकते हैं।",
+    },
+  },
+  MAC_ADDRESS: {
+    en: {
+      title: "MAC-48 Hardware Address Detection",
+      explanation:
+        "Media Access Control (MAC) addresses uniquely identify network interfaces in diagnostic logs and packet traces.",
+      detectionMethod:
+        "6-octet hexadecimal colon or hyphen-separated pattern with boundary guards.",
+      limitations:
+        "Randomized/locally administered MAC addresses share the same syntax as hardware-burned MACs.",
+    },
+    hi: {
+      title: "MAC हार्डवेयर पता पहचान",
+      explanation:
+        "MAC पते नेटवर्क इंटरफ़ेस हार्डवेयर की पहचान करते हैं।",
+      detectionMethod: "6-ऑक्टेट हेक्साडेसिमल पैटर्न मिलान।",
+      limitations: "यह केवल प्रारूप की जांच करता है।",
+    },
+  },
+  IMEI: {
+    en: {
+      title: "Device IMEI Detection with Luhn Checksum",
+      explanation:
+        "15-digit International Mobile Equipment Identity (IMEI) numbers uniquely identify cellular hardware and use a Mod-10 Luhn check digit.",
+      detectionMethod:
+        "Context-labeled IMEI extraction paired with Mod-10 Luhn checksum validation to avoid false positives on unrelated 15-digit numbers.",
+      limitations:
+        "Requires an explicit IMEI context label nearby so unlabeled 15-digit payment cards remain classified as CREDIT_CARD.",
+    },
+    hi: {
+      title: "लुहन सत्यापन के साथ IMEI पहचान",
+      explanation:
+        "15-अंकीय IMEI नंबर मोबाइल डिवाइस की पहचान करते हैं और लुहन चेकसम का उपयोग करते हैं।",
+      detectionMethod: "संदर्भ-आधारित निष्कर्षण और लुहन सत्यापन।",
+      limitations: "गलत मिलान से बचने के लिए पास में 'IMEI' लेबल आवश्यक है।",
+    },
+  },
+  API_KEY: {
+    en: {
+      title: "API Key, Cloud Secret & JWT Token Detection",
+      explanation:
+        "Detects accidental exposure of AWS access keys (AKIA...), Google API keys (AIza...), GitHub PATs, secret tokens (sk-...), and JWTs (eyJ...).",
+      detectionMethod:
+        "High-entropy prefix and 3-part base64url JWT signature scanning.",
+      limitations:
+        "Generic base64 strings without recognized prefixes or JWT headers are not flagged.",
+    },
+    hi: {
+      title: "API कुंजी और टोकन पहचान",
+      explanation:
+        "क्लाउड API कुंजी, GitHub PAT और JWT टोकन के आकस्मिक रिसाव का पता लगाता है।",
+      detectionMethod: "ज्ञात प्रीफ़िक्स और JWT संरचना स्कैनिंग।",
+      limitations: "बिना प्रीफ़िक्स वाली सामान्य स्ट्रिंग्स की पहचान नहीं होती।",
+    },
+  },
 };
 
 const MODE_RECOMMENDATIONS: Record<RedactionMode, { en: string; hi: string }> = {

@@ -11,6 +11,13 @@ export const EnabledCategoriesSchema = z
     PAN: z.boolean(),
     AADHAAR: z.boolean(),
     CREDIT_CARD: z.boolean(),
+    GSTIN: z.boolean().default(true),
+    PASSPORT: z.boolean().default(true),
+    IFSC: z.boolean().default(true),
+    UPI_ID: z.boolean().default(true),
+    MAC_ADDRESS: z.boolean().default(true),
+    IMEI: z.boolean().default(true),
+    API_KEY: z.boolean().default(true),
   })
   .strict();
 
@@ -42,6 +49,13 @@ export interface EnabledCategories {
   PAN: boolean;
   AADHAAR: boolean;
   CREDIT_CARD: boolean;
+  GSTIN: boolean;
+  PASSPORT: boolean;
+  IFSC: boolean;
+  UPI_ID: boolean;
+  MAC_ADDRESS: boolean;
+  IMEI: boolean;
+  API_KEY: boolean;
 }
 
 export interface RedactionSettings {

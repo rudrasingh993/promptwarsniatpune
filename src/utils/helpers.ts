@@ -10,6 +10,13 @@ export function createEmptyCategoryCounts(): Record<EntityType, number> {
     PAN: 0,
     AADHAAR: 0,
     CREDIT_CARD: 0,
+    GSTIN: 0,
+    PASSPORT: 0,
+    IFSC: 0,
+    UPI_ID: 0,
+    MAC_ADDRESS: 0,
+    IMEI: 0,
+    API_KEY: 0,
   };
 }
 

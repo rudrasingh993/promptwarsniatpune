@@ -10,6 +10,13 @@ const EntityTypeSchema = z.enum([
   "PAN",
   "AADHAAR",
   "CREDIT_CARD",
+  "GSTIN",
+  "PASSPORT",
+  "IFSC",
+  "UPI_ID",
+  "MAC_ADDRESS",
+  "IMEI",
+  "API_KEY",
 ]);
 
 const RedactionModeSchema = z.enum(["FULL", "PARTIAL", "PSEUDONYMIZATION"]);
@@ -208,18 +215,29 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   try {
+    const candidateModels = Array.from(
+      new Set([model, "gemini-2.5-flash", "gemini-2.5-flash-lite"])
+    );
     let activeModel = model;
-    let response;
-    try {
-      response = await callGemini(activeModel);
-    } catch (primaryErr) {
-      const status = (primaryErr as { status?: number })?.status;
-      if (status === 404 && activeModel !== "gemini-2.5-flash") {
-        activeModel = "gemini-2.5-flash";
-        response = await callGemini(activeModel);
-      } else {
-        throw primaryErr;
+    let response: Awaited<ReturnType<typeof callGemini>> | undefined;
+    let lastError: unknown;
+
+    for (const candidate of candidateModels) {
+      try {
+        activeModel = candidate;
+        response = await callGemini(candidate);
+        break;
+      } catch (err) {
+        lastError = err;
+        const status = (err as { status?: number })?.status;
+        if (status !== 404 && status !== 503 && status !== 429) {
+          throw err;
+        }
       }
+    }
+
+    if (!response) {
+      throw lastError ?? new Error("ALL_MODELS_UNAVAILABLE");
     }
 
     const rawText = response.text;

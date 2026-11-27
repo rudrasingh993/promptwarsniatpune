@@ -16,7 +16,7 @@ Please contact demo.user@example.test regarding the request.
 The provided identifiers are synthetic demonstration fixtures and must not be used as real personal or financial information.`;
 
 export interface SamplePreset {
-  id: "general" | "cybercrime" | "banking-csv" | "healthcare";
+  id: "general" | "cybercrime" | "banking-csv" | "healthcare" | "dev-fintech";
   label: string;
   shortLabel: string;
   description: string;
@@ -82,5 +82,22 @@ Health ID / Aadhaar Format: 5678 1234 9012
 Kiosk Terminal IPv4: 192.0.2.88
 Secondary Gateway IPv6: fe80::1
 Notes: Discharge summary requested for patient.demo@example.test. Do not use real clinical identifiers.`,
+  },
+  {
+    id: "dev-fintech",
+    label: "FinTech & Dev Telemetry Log (.txt)",
+    shortLabel: "FinTech & Dev",
+    description: "Extended PII: GSTIN, Passport, IFSC, UPI ID, MAC, IMEI, and synthetic API token.",
+    sourceType: "TEXT",
+    fileName: "synthetic-fintech-dev-log.txt",
+    content: `SYNTHETIC FINTECH & DIAGNOSTIC LOG
+Merchant GSTIN: 27AAPFU0939F1ZV
+Authorized Signatory Passport: K1234567
+Settlement Bank IFSC: HDFC0001234
+Customer UPI Handle: demo.merchant@okicici
+Workstation MAC: 00:1A:2B:3C:4D:5E
+Terminal IMEI: 490154203237518
+Synthetic Token: ghp_1234567890abcdef1234567890abcdef1234
+Support Contact: ops@example.test | +91 9876543210`,
   },
 ] as const;

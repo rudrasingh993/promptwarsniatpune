@@ -2,9 +2,10 @@ import { motion, useReducedMotion } from "framer-motion";
 
 const TRUST_METRICS = [
   {
-    value: "7",
+    value: "14",
     label: "Supported PII Categories",
-    detail: "Email, Indian Mobile, IPv4, IPv6, PAN, Aadhaar & Credit Card",
+    detail:
+      "Email, Mobile, IPv4/IPv6, PAN, Aadhaar, Cards, GSTIN, Passport, IFSC, UPI, MAC, IMEI & Secrets",
   },
   {
     value: "3",

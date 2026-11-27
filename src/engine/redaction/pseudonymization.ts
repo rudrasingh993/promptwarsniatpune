@@ -9,6 +9,13 @@ export function createEmptyPseudonymMap(): PseudonymMap {
     PAN: new Map<string, string>(),
     AADHAAR: new Map<string, string>(),
     CREDIT_CARD: new Map<string, string>(),
+    GSTIN: new Map<string, string>(),
+    PASSPORT: new Map<string, string>(),
+    IFSC: new Map<string, string>(),
+    UPI_ID: new Map<string, string>(),
+    MAC_ADDRESS: new Map<string, string>(),
+    IMEI: new Map<string, string>(),
+    API_KEY: new Map<string, string>(),
   };
 }
 
@@ -21,6 +28,13 @@ export function clonePseudonymMap(source: PseudonymMap): PseudonymMap {
     PAN: new Map(source.PAN),
     AADHAAR: new Map(source.AADHAAR),
     CREDIT_CARD: new Map(source.CREDIT_CARD),
+    GSTIN: new Map(source.GSTIN),
+    PASSPORT: new Map(source.PASSPORT),
+    IFSC: new Map(source.IFSC),
+    UPI_ID: new Map(source.UPI_ID),
+    MAC_ADDRESS: new Map(source.MAC_ADDRESS),
+    IMEI: new Map(source.IMEI),
+    API_KEY: new Map(source.API_KEY),
   };
 }
 

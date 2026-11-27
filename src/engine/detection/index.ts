@@ -14,6 +14,13 @@ import { detectIPv6 } from "./ipv6Detector";
 import { detectPan } from "./panDetector";
 import { detectAadhaar } from "./aadhaarDetector";
 import { detectCreditCards } from "./creditCardDetector";
+import { detectGstin } from "./gstinDetector";
+import { detectPassports } from "./passportDetector";
+import { detectIfsc } from "./ifscDetector";
+import { detectUpiIds } from "./upiDetector";
+import { detectMacAddresses } from "./macAddressDetector";
+import { detectImeiNumbers } from "./imeiDetector";
+import { detectApiKeys } from "./apiKeyDetector";
 
 export function detectPII(
   text: string,
@@ -38,32 +45,47 @@ export function detectPII(
   const candidates: CandidateMatch[] = [];
   let rejectedCreditCardCandidates = 0;
 
+  if (enabledCategories.API_KEY) {
+    candidates.push(...detectApiKeys(text));
+  }
+  if (enabledCategories.IMEI) {
+    candidates.push(...detectImeiNumbers(text));
+  }
   if (enabledCategories.CREDIT_CARD) {
     const ccResult = detectCreditCards(text);
     candidates.push(...ccResult.matches);
     rejectedCreditCardCandidates = ccResult.rejectedCount;
   }
-
   if (enabledCategories.AADHAAR) {
     candidates.push(...detectAadhaar(text));
   }
-
+  if (enabledCategories.GSTIN) {
+    candidates.push(...detectGstin(text));
+  }
   if (enabledCategories.PAN) {
     candidates.push(...detectPan(text));
   }
-
+  if (enabledCategories.PASSPORT) {
+    candidates.push(...detectPassports(text));
+  }
+  if (enabledCategories.IFSC) {
+    candidates.push(...detectIfsc(text));
+  }
+  if (enabledCategories.UPI_ID) {
+    candidates.push(...detectUpiIds(text));
+  }
   if (enabledCategories.EMAIL) {
     candidates.push(...detectEmails(text));
   }
-
   if (enabledCategories.IPV6) {
     candidates.push(...detectIPv6(text));
   }
-
   if (enabledCategories.IPV4) {
     candidates.push(...detectIPv4(text));
   }
-
+  if (enabledCategories.MAC_ADDRESS) {
+    candidates.push(...detectMacAddresses(text));
+  }
   if (enabledCategories.PHONE) {
     candidates.push(...detectIndianPhones(text));
   }
@@ -79,6 +101,13 @@ export function detectPII(
     PAN: new Set(),
     AADHAAR: new Set(),
     CREDIT_CARD: new Set(),
+    GSTIN: new Set(),
+    PASSPORT: new Set(),
+    IFSC: new Set(),
+    UPI_ID: new Set(),
+    MAC_ADDRESS: new Set(),
+    IMEI: new Set(),
+    API_KEY: new Set(),
   };
 
   for (const entity of entities) {
@@ -116,4 +145,11 @@ export {
   detectPan,
   detectAadhaar,
   detectCreditCards,
+  detectGstin,
+  detectPassports,
+  detectIfsc,
+  detectUpiIds,
+  detectMacAddresses,
+  detectImeiNumbers,
+  detectApiKeys,
 };
