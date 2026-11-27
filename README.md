@@ -7,6 +7,37 @@ PrivacyShield is a client-side PII detection, classification, live diffing, and 
 
 ---
 
+## Chosen Vertical
+
+- **Vertical**: **Societal Benefit — Cybersecurity, Digital Privacy & Citizen Data Protection**
+- **Target Persona & Problem**: Security teams, public-sector staff, healthcare/fintech support analysts, and everyday users who need to share logs, grievance reports, resumes, or CSV datasets without exposing Personally Identifiable Information (PII) or uploading sensitive files to untrusted servers.
+
+## Approach & Logic
+
+1. **Zero-Trust Browser Execution**: Instead of sending documents to a backend or LLM for PII detection, all scanning, validation, redaction, diffing, and file export run deterministically inside the browser.
+2. **Deterministic Detection + Algorithmic Validation**:
+   - Pattern matching is paired with **Mod-10 Luhn validation** (for 13–19 digit payment cards and 15-digit IMEIs), **Mod-36 checksum validation** (for 15-character GSTINs), **`ipaddr.js` parsing** (for IPv4/IPv6), and repeated-digit rejection (for Aadhaar/mobile numbers) to eliminate false positives.
+3. **Priority Overlap Resolution & $O(N)$ Offset Replacement**:
+   - Overlapping matches are resolved deterministically (`API_KEY > IMEI > CREDIT_CARD > AADHAAR > GSTIN > PAN > PASSPORT > IFSC > UPI_ID > EMAIL > IPV6 > IPV4 > MAC_ADDRESS > PHONE`) so a 16-digit card never double-matches as a phone number, and a GSTIN never splits into an embedded PAN.
+   - Replacements are applied in a single $O(N)$ linear pass over ascending offsets.
+4. **Metadata-Only AI & Cloud Boundaries**:
+   - Optional Google Gemini (`@google/genai`) rule explanations and opt-in Google Cloud Firestore (`@google-cloud/firestore`) audit sync enforce `.strict()` Zod schemas that explicitly reject any document text, filenames, or detected PII values.
+
+## How the Solution Works
+
+1. **Input**: Users paste raw text, upload `.txt`/`.csv` files (up to 10 MB), or load one of 5 synthetic domain presets.
+2. **Detect & Validate**: The local engine identifies 14 PII & secret categories, runs checksum/parser checks, resolves overlaps, and computes occurrence & unique entity counts.
+3. **Redact & Compare**: Users choose **Full Mask**, **Partial Mask**, or **Consistent Pseudonymization** (`EMAIL_001`, `PHONE_001`) and inspect a live side-by-side / inline / structured CSV diff.
+4. **Audit & Export**: Users review the pre-export audit summary and download `sanitized-output.txt` or `sanitized-output.csv` locally via Blob URLs (with CSV formula-injection neutralization).
+
+## Assumptions Made
+
+- Pattern and checksum detection validates **structural format** only; it does not perform official UIDAI, Income Tax PAN, GSTN, or live card-issuer verification.
+- Browser JavaScript garbage collection is not a cryptographic memory-zeroization mechanism; users on shared machines should close the tab after clearing their session.
+- Optional server-side Google Gemini and Google Cloud Firestore features require server environment variables (`GEMINI_API_KEY`, `GOOGLE_CLOUD_PROJECT`); when unconfigured or offline, the application operates 100% locally using bundled rule explanations and browser IndexedDB.
+
+---
+
 ## Core Privacy Guarantee
 
 - **100% Local Document Processing**: Reading `.txt`/`.csv` files, parsing CSV cells, detecting PII, running Luhn checks, applying redactions, computing diffs, and exporting sanitized files all execute locally in browser memory.
